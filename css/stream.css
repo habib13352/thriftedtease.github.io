@@ -1,80 +1,102 @@
-.page-stream { background: var(--ink); color: var(--paper); }
-.page-stream .stream-shell { max-width: 1300px; }
+.page-stream {
+    --stream-nav-height: 67px;
+    --stream-charcoal: #171412;
+    --stream-cream: #e5d9c2;
+    --stream-amber: #d7a15a;
+    background: var(--stream-charcoal);
+    color: var(--stream-cream);
+}
 
-.stream-intro.stream-live { padding-block: 0; }
-.stream-header {
-    padding-block: clamp(24px, 4vw, 56px) clamp(32px, 6vw, 72px);
-    scroll-margin-top: var(--stream-nav-height, 70px);
+.stream-journey {
+    --stream-stage-height: max(1px, calc(100svh - var(--stream-nav-height)));
+    padding-top: var(--stream-nav-height);
 }
-.stream-header .stream-kicker {
-    margin-bottom: 1rem;
-    color: var(--accent-light);
-    font-size: .9rem;
+
+.stream-stage {
+    position: relative;
+    overflow: clip;
+    background: #543725;
+}
+
+.stream-world {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.stream-travel,
+.stream-cue,
+.stream-portrait-hall { display: none; }
+
+.stream-object { cursor: pointer; }
+
+.stream-object-label {
+    fill: var(--stream-cream);
+    stroke: var(--stream-charcoal);
+    stroke-width: 4px;
+    paint-order: stroke;
+    text-anchor: middle;
+    font-size: 25px;
     font-weight: 700;
-    letter-spacing: .2em;
-    text-transform: uppercase;
 }
-.stream-header h1 {
-    margin-bottom: 24px;
-    color: var(--paper);
-    font: italic clamp(2.8rem, 8vw, 7.5rem)/1 var(--font-display);
-    letter-spacing: -.05em;
+.stream-object .outline { paint-order: stroke fill; }
+.stream-object:hover .outline,
+.stream-object:focus-visible .outline {
+    stroke: #ffd997;
+    stroke-width: 10px;
+    vector-effect: non-scaling-stroke;
 }
-.stream-header .stream-subtitle { margin-bottom: .4rem; font-size: 1.05rem; }
-.stream-link-text, .focused-panel > a {
+
+.stream-object[tabindex="-1"] { pointer-events: none; }
+
+.stream-stop {
+    position: relative;
+    scroll-margin-top: var(--stream-nav-height);
+    padding: clamp(16px, 3svh, 28px) 0;
+}
+
+.stream-panel {
+    position: relative;
+    width: min(780px, calc(100% - 32px));
+    margin-inline: auto;
+    padding: clamp(14px, 2.5vw, 28px);
+    border: 1px solid #916a46;
+    background: var(--stream-charcoal);
+    pointer-events: auto;
+}
+
+.stream-panel h1,
+.stream-panel h2 {
+    margin: 0 0 .55rem;
+    color: var(--stream-cream);
+    font: italic clamp(1.85rem, 4.5vw, 3.4rem)/1.05 var(--font-display);
+}
+
+.stream-link-text,
+.focused-panel > a {
     display: inline-block;
     padding-block: .65rem;
-    color: var(--paper);
+    color: var(--stream-cream);
     text-decoration: underline;
     text-underline-offset: .3em;
 }
-.stream-link-text:hover, .focused-panel > a:hover { color: var(--accent-light); }
 
-.stream-live { --tv-art: url("../images/optimized/decor/hypnotic-tv-desktop.webp"); }
-.stream-stage {
-    padding-block: clamp(12px, 3vw, 36px) 16px;
-    background: radial-gradient(ellipse at 50% 50%, #39251c, transparent 68%), var(--ink);
-}
-.stream-stage-content { width: 100%; }
-.stream-tv {
-    position: relative;
-    width: 100%;
-    max-width: min(560px, 71svh);
-    margin-inline: auto;
-    transform-origin: 41% 55%;
-}
-.stream-tv picture, .stream-tv picture img { display: block; width: 100%; height: auto; }
-.stream-tv-entry {
-    position: absolute;
-    inset: 33% 29% 23% 10%;
-    display: grid;
-    place-items: center;
-    isolation: isolate;
-    overflow: hidden;
-    border-radius: 13%;
-    background: #2d211a;
-}
-.stream-tv-entry img, .stream-video-play img {
+.stream-link-text:hover,
+.focused-panel > a:hover { color: var(--stream-amber); }
+
+.stream-video-play img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-.stream-tv-entry img { object-position: center; transform: scale(1.24); }
-.stream-spiral {
-    position: absolute;
-    inset: -12%;
-    background: var(--tv-art) 25% 59% / 137% 183% no-repeat;
-    mask-image: radial-gradient(ellipse, black 19%, transparent 64%);
-    opacity: calc(.55 * (1 - var(--tv-progress, 0)));
-    pointer-events: none;
-}
+
 .stream-play-icon {
     position: relative;
     display: grid;
     place-items: center;
-    width: clamp(44px, 7vw, 76px);
+    width: clamp(44px, 7vw, 68px);
     aspect-ratio: 1;
     border: 1px solid #fff6e7;
     border-radius: 50%;
@@ -82,59 +104,15 @@
     color: #fff6e7;
     font-size: 1.2rem;
 }
-.stream-watch {
-    min-height: 44px;
-    color: var(--paper-light);
-}
-.stream-tv-entry:hover .stream-play-icon,
+
 .stream-video-play:hover .stream-play-icon { background: var(--action-hover); }
-.stream-scroll-cue {
-    display: none;
-    position: relative;
-    margin: .75rem auto 0;
-    text-align: center;
-    opacity: calc(1 - var(--tv-progress, 0));
-}
-.stream-theatre {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    padding: clamp(12px, 3vw, 32px) 0;
-    border: 0;
-    overflow: auto;
-    overscroll-behavior: contain;
-    background: var(--ink);
-    color: var(--paper);
-}
-.stream-theatre:not([open]) { display: none; }
-html:has(.page-stream .stream-theatre[open]) { overflow: hidden; }
-.stream-theatre-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
-.stream-theatre-header button {
-    min-height: 44px;
-    padding: .5rem 1rem;
-    border: 1px solid var(--border-dark);
-    background: var(--surface-dark);
-    color: var(--paper);
-    font: inherit;
-    cursor: pointer;
-}
-.stream-video-fallback:not([hidden]) { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-.page-stream .stream-performance-inner { max-width: 1040px; }
-.stream-performance-inner h2 {
-    font: italic clamp(2rem, 5vw, 3.5rem)/1 var(--font-display);
-    margin: 0 0 1rem;
-}
+
 .stream-video-play { position: absolute; inset: 0; display: grid; place-items: center; }
-.stream-video-play[hidden], .stream-performances img[hidden] { display: none; }
+.stream-video-play[hidden], .stream-video-play img[hidden], .stream-performances img[hidden] { display: none; }
 
 .stream-video {
     position: relative;
     aspect-ratio: 16 / 9;
-    min-height: 200px;
     border: 1px solid var(--border-dark);
     background: var(--surface-dark);
 }
@@ -158,72 +136,7 @@ html:has(.page-stream .stream-theatre[open]) { overflow: hidden; }
 }
 .stream-youtube-link { margin-top: .5rem; }
 
-.stream-listen {
-    padding-block: clamp(36px, 7vw, 96px);
-    scroll-margin-top: 76px;
-    border-top: 1px solid var(--border-dark);
-}
-.stream-listen-grid {
-    --listen-accent: var(--accent-light);
-    --mirror-green: 0;
-    --mirror-filter: none;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    grid-template-areas: "mirror players";
-    align-items: center;
-    gap: clamp(28px, 5vw, 80px);
-}
-.stream-listen-grid:has(.player-tabs:not([hidden]) [aria-controls="platform-panel-0"][aria-selected="true"]) {
-    --listen-accent: #b6cc8a;
-    --mirror-green: 1;
-    --mirror-filter: hue-rotate(10deg) saturate(.85);
-}
-.stream-listen-grid:has(.player-tabs:not([hidden]) [aria-controls="platform-panel-1"][aria-selected="true"]) {
-    --listen-accent: #f5a18f;
-    --mirror-filter: saturate(1.15);
-}
-.stream-listen-players { grid-area: players; }
-.stream-listen-players h2 {
-    margin: 0 0 .75rem;
-    color: var(--paper);
-    font: italic clamp(2.1rem, 4.8vw, 5rem)/.95 var(--font-display);
-    letter-spacing: -.045em;
-}
-.stream-mirror {
-    grid-area: mirror;
-    justify-self: center;
-    position: relative;
-    isolation: isolate;
-    width: min(100%, 380px);
-    pointer-events: none;
-}
-.stream-mirror::before,
-.stream-mirror::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0 -8%;
-}
-.stream-mirror::before {
-    background: radial-gradient(ellipse, rgba(var(--rust-rgb), .26), transparent 68%);
-    opacity: calc(1 - var(--mirror-green));
-}
-.stream-mirror::after {
-    background: radial-gradient(ellipse, rgba(147, 168, 91, .30), transparent 68%);
-    opacity: var(--mirror-green);
-}
-.stream-mirror img {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: var(--mirror-filter);
-}
-@media (prefers-reduced-motion: no-preference) {
-    .stream-mirror::before,
-    .stream-mirror::after { transition: opacity .45s ease; }
-    .stream-mirror img { transition: filter .45s ease; }
-    .player-tabs button { transition: border-bottom-color .45s ease; }
-}
+
 .player-tabs:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
@@ -245,7 +158,7 @@ html:has(.page-stream .stream-theatre[open]) { overflow: hidden; }
 .player-tabs button:hover { color: var(--paper-light); }
 .player-tabs button[aria-selected="true"] {
     color: var(--paper-light);
-    border-bottom-color: var(--listen-accent);
+    border-bottom-color: var(--stream-amber);
 }
 .focused-panel iframe {
     display: block;
@@ -257,34 +170,62 @@ html:has(.page-stream .stream-theatre[open]) { overflow: hidden; }
 .focused-panel[role="tabpanel"] > h3 { display: none; }
 .page-stream main :focus-visible { outline: 2px solid var(--accent-light); outline-offset: 4px; }
 
-@media (max-width: 760px) {
-    .stream-listen-grid {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "players" "mirror";
-    }
-    .stream-mirror { width: min(92%, 240px); }
-}
-@media (max-width: 700px) {
-    .stream-live { --tv-art: url("../images/optimized/decor/hypnotic-tv-mobile.webp"); }
-}
+
 @media (prefers-reduced-motion: no-preference) {
-    .has-tv-motion .stream-stage {
+    .stream-journey.has-camera {
+        display: grid;
+        grid-template-areas: "journey";
+    }
+
+    .has-camera .stream-stage,
+    .has-camera .stream-beats { grid-area: journey; }
+
+    .has-camera .stream-stage {
         position: sticky;
         top: var(--stream-nav-height);
-        min-height: calc(100svh - var(--stream-nav-height));
-        display: grid;
-        align-items: start;
-        overflow: clip;
+        align-self: start;
+        height: var(--stream-stage-height);
     }
-    .has-tv-motion .stream-portal::after { content: ""; display: block; height: 40svh; }
-    .has-tv-motion .stream-scroll-cue { display: block; }
-    .has-tv-motion .stream-tv {
-        transform: translate(var(--tv-x, 0px), var(--tv-y, 0px)) scale(var(--tv-scale, 1));
+
+    .has-camera .stream-world { height: 100%; }
+    .has-camera .stream-beats { position: relative; pointer-events: none; }
+    .has-camera .stream-travel { display: block; height: clamp(100px, 38svh, 310px); }
+    .has-camera #room { height: calc(var(--stream-stage-height) * .55); }
+    .has-camera #crt-approach { height: calc(var(--stream-stage-height) * .45); }
+    .has-camera #passage { height: calc(var(--stream-stage-height) * .5); }
+    .has-camera #stereo-approach { height: calc(var(--stream-stage-height) * .5); }
+    .has-camera .stream-stop { min-height: var(--stream-stage-height); }
+    .has-camera .stream-performance-inner {
+        width: min(780px, calc(100% - 32px), max(300px, calc((var(--stream-stage-height) - 104px) * 1.6)));
+        background: linear-gradient(180deg, #171412f8, #171412e8);
     }
-    .has-tv-motion .stream-tv:focus-within { transform: none; }
-    .stream-spiral { animation: stream-spiral-turn 5s ease-out both; }
+
+    .has-camera .stream-listen-inner { background: #171412f5; }
+
+    .has-camera .stream-cue {
+        position: absolute;
+        inset: auto 0 1.5rem;
+        display: block;
+        width: max-content;
+        max-width: 90%;
+        margin: auto;
+        padding: .3rem .75rem;
+        border-radius: 2px;
+        background: #171412e8;
+        color: var(--stream-cream);
+        font-size: .75rem;
+        letter-spacing: .1em;
+        pointer-events: none;
+    }
+
+    .has-camera .stream-cue[hidden] { display: none; }
 }
-@keyframes stream-spiral-turn {
-    from { transform: rotate(-18deg) scale(1); }
-    to { transform: rotate(24deg) scale(1.25); }
+
+@media (max-width: 600px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+    .has-camera .stream-travel { height: clamp(90px, 25svh, 210px); }
+    .has-camera .stream-sky-opening { transform: translate(-425px, -125px); }
+    .has-camera .stream-object-tv { transform: translate(-60px, 0) scale(.92); }
+    .has-camera .stream-object-passage { transform: translate(12px, 250px) scale(.54); }
+    .has-camera .stream-object-passage .stream-object-label { font-size: 36px; }
+    .has-camera .stream-portrait-hall { display: inline; }
 }

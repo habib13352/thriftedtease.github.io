@@ -17,7 +17,7 @@
     <!-- Main stylesheet - contains all colors, layouts, animations, and responsive breakpoints -->
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/identity.css">
-<link rel="stylesheet" href="css/stream.css">
+    <link rel="stylesheet" href="css/stream.css">
 </head>
 <body class="page-stream">
 <nav class="navbar">
@@ -40,110 +40,183 @@
             </ul>
         </div>
     </nav>
-<main>
-    <section class="stream-intro stream-live" aria-labelledby="stream-title">
-        <div class="stream-portal">
-            <div class="stream-stage">
-                <div class="section-container stream-stage-content">
-                    <div class="stream-tv">
-                        <picture>
-                            <source media="(max-width: 700px)" srcset="images/optimized/decor/hypnotic-tv-mobile.webp">
-                            <img src="images/optimized/decor/hypnotic-tv-desktop.webp" width="600" height="548" alt="" decoding="async">
-                        </picture>
-                        <a class="stream-tv-entry" href="https://www.youtube.com/watch?v=VN4_wwz2oHs" aria-label="Watch Live Off the Floor">
+    <main class="stream-journey">
+        <div class="stream-stage">
+            <svg class="stream-world" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" aria-label="Vintage room with a television and a passage to the stereo">
+                <defs>
+                    <linearGradient id="wall" x2="100%" y2="100%">
+                        <stop stop-color="#684832"/>
+                        <stop offset="1" stop-color="#261c17"/>
+                    </linearGradient>
+                    <linearGradient id="sky" x2="0%" y2="100%">
+                        <stop stop-color="#269ccd"/>
+                        <stop offset="1" stop-color="#acd8e1"/>
+                    </linearGradient>
+                    <pattern id="floor" width="100" height="100" patternUnits="userSpaceOnUse">
+                        <rect width="100" height="100" fill="#493528"/>
+                        <path d="M0 0h50v50H0zM50 50h50v50H50z" fill="#a38b70"/>
+                    </pattern>
+                    <pattern id="paper" width="42" height="65" patternUnits="userSpaceOnUse">
+                        <path d="M21 0Q63 32 21 65Q-21 32 21 0" fill="none" stroke="#a77e56" opacity=".25"/>
+                    </pattern>
+                </defs>
+                <g class="stream-scenery">
+                    <rect x="-600" y="-1000" width="3100" height="1700" fill="url(#wall)"/>
+                    <rect x="-600" y="-1000" width="3100" height="1500" fill="url(#paper)"/>
+                    <rect x="-600" y="500" width="3100" height="1400" fill="url(#floor)"/>
+                    <g class="stream-sky-opening">
+                        <rect x="570" y="55" width="330" height="410" fill="url(#sky)" stroke="#a58a66" stroke-width="12"/>
+                        <image href="images/door/landscape-desktop.webp" x="576" y="61" width="318" height="398" preserveAspectRatio="xMidYMid slice"/>
+                        <rect x="720" y="280" width="50" height="100" fill="#c74c26" stroke="#e5d9c2" stroke-width="3"/>
+                    </g>
+                    <image href="images/optimized/decor/melted-door-desktop.webp" x="95" y="72" width="150" height="190"/>
+                    <path d="M110 340V565" stroke="#b29a73" stroke-width="9"/>
+                    <path d="M65 260H155L180 340H40Z" fill="#d7a15a"/>
+                    <ellipse cx="110" cy="567" rx="45" ry="10" fill="#8b6948"/>
+                    <ellipse class="stream-rug" cx="387" cy="590" rx="260" ry="65" fill="#9c442c" stroke="#c18b54" stroke-width="5"/>
+                    <a class="stream-object stream-object-tv" href="stream.html#watch" aria-label="Watch performances">
+                        <g class="stream-cabinet">
+                            <path d="M390 260L290 155M390 260L490 150" stroke="#c4b9a7" stroke-width="6"/>
+                            <rect class="outline" x="235" y="260" width="390" height="285" rx="20" fill="#875536" stroke="#bc936a" stroke-width="5"/>
+                            <rect x="255" y="280" width="275" height="245" rx="30" fill="#bfa88b"/>
+                            <rect class="stream-screen" x="270" y="295" width="245" height="215" rx="24" fill="#25221f"/>
+                            <g class="stream-signal" fill="none" stroke="#d7a15a" stroke-width="4">
+                                <ellipse cx="392.5" cy="402.5" rx="108" ry="92"/>
+                                <ellipse cx="392.5" cy="402.5" rx="88" ry="75"/>
+                                <ellipse cx="392.5" cy="402.5" rx="68" ry="58"/>
+                                <ellipse cx="392.5" cy="402.5" rx="48" ry="41"/>
+                                <ellipse cx="392.5" cy="402.5" rx="28" ry="24"/>
+                                <ellipse cx="392.5" cy="402.5" rx="8" ry="7"/>
+                            </g>
+                            <circle cx="575" cy="320" r="26" fill="#c8b99e" stroke="#4b3728" stroke-width="6"/>
+                            <circle cx="575" cy="385" r="26" fill="#c8b99e" stroke="#4b3728" stroke-width="6"/>
+                            <path d="M550 435H600M550 449H600M550 463H600M550 477H600" stroke="#30221a" stroke-width="5"/>
+                            <path d="M260 545L250 580M600 545L610 580" stroke="#50331f" stroke-width="14"/>
+                            <text class="stream-object-label" x="393" y="575">Watch</text>
+                        </g>
+                    </a>
+                    <a class="stream-object stream-object-passage" href="stream.html#listen" aria-label="Listen via the passage">
+                        <rect class="outline stream-passage-frame" x="940" y="125" width="230" height="455" fill="#211813" stroke="#9c7652" stroke-width="10"/>
+                        <rect x="960" y="145" width="190" height="415" fill="#543725"/>
+                        <path d="M960 560L1055 410 1150 560Z" fill="#a18a70"/>
+                        <rect x="1010" y="380" width="105" height="65" fill="#b8a48a" stroke="#805030" stroke-width="7"/>
+                        <rect x="1020" y="390" width="65" height="15" fill="#d7a15a"/>
+                        <circle cx="1097" cy="420" r="10" fill="#e5d9c2"/>
+                        <text class="stream-object-label" x="1055" y="530">Listen</text>
+                    </a>
+                    <g class="stream-portrait-hall" fill="none" stroke="#9c7652" stroke-width="14">
+                        <path d="M690 500V257a100 100 0 0 1 200 0v243"/>
+                        <path d="M913 500V210a114 114 0 0 1 228 0v290"/>
+                    </g>
+                    <rect x="1270" y="60" width="360" height="250" fill="#785775" stroke="#9c7652" stroke-width="10"/>
+                    <circle cx="1520" cy="170" r="50" fill="#d98b51"/>
+                    <path d="M1275 235L1370 190 1450 240 1530 205 1625 230V305H1275Z" fill="#a3482e"/>
+                    <a class="stream-object stream-object-stereo" tabindex="-1" href="stream.html#listen" aria-label="Listen to Two Weeks Notice">
+                        <g class="stream-receiver-art">
+                            <rect class="outline stream-receiver" x="1280" y="420" width="400" height="130" rx="8" fill="#b9aa91" stroke="#865436" stroke-width="12"/>
+                            <rect x="1300" y="440" width="240" height="40" fill="#49391e"/>
+                            <path d="M1310 460H1530" stroke="#d7a15a" stroke-width="5"/>
+                            <circle cx="1620" cy="480" r="35" fill="#e0d1b5" stroke="#786e5c" stroke-width="5"/>
+                        </g>
+                        <g class="stream-turntable">
+                            <rect x="1300" y="365" width="350" height="55" fill="#825638"/>
+                            <g class="stream-record">
+                                <ellipse cx="1430" cy="367" rx="95" ry="27" fill="#171412"/>
+                                <ellipse cx="1430" cy="367" rx="22" ry="7" fill="#c74c26"/>
+                            </g>
+                            <path d="M1620 340L1590 375 1510 382" stroke="#d5c5a9" stroke-width="8"/>
+                        </g>
+                        <g class="stream-speakers">
+                            <rect x="1190" y="330" width="80" height="220" fill="#855638"/>
+                            <circle cx="1230" cy="385" r="22" fill="#211c18"/>
+                            <circle cx="1230" cy="480" r="32" fill="#211c18"/>
+                            <rect x="1690" y="330" width="80" height="220" fill="#855638"/>
+                            <circle cx="1730" cy="385" r="22" fill="#211c18"/>
+                            <circle cx="1730" cy="480" r="32" fill="#211c18"/>
+                        </g>
+                        <g class="stream-tube-amp">
+                            <rect x="1460" y="315" width="190" height="40" rx="4" fill="#453123"/>
+                            <g fill="#e6a15a">
+                                <rect x="1480" y="270" width="25" height="45" rx="10"/>
+                                <rect x="1520" y="260" width="25" height="55" rx="10"/>
+                                <rect x="1560" y="270" width="25" height="45" rx="10"/>
+                            </g>
+                        </g>
+                    </a>
+                </g>
+            </svg>
+            <p class="stream-cue" aria-hidden="true">Scroll to explore &darr;</p>
+        </div>
+        <div class="stream-beats">
+            <div class="stream-travel" id="room" aria-hidden="true"></div>
+            <div class="stream-travel" id="crt-approach" aria-hidden="true"></div>
+            <div id="watch" class="stream-stop stream-watch" role="region" aria-labelledby="performance-title" tabindex="-1">
+                <div class="stream-panel stream-performance-inner">
+                    <h1 id="performance-title">Live Off the Floor</h1>
+                    <div class="stream-video">
+                        <a class="stream-video-play" href="https://www.youtube.com/watch?v=VN4_wwz2oHs" aria-label="Play Still Had A Good Time">
                             <img src="https://i.ytimg.com/vi/VN4_wwz2oHs/hqdefault.jpg" width="480" height="360" alt="">
-                            <span class="stream-spiral" aria-hidden="true"></span>
                             <span class="stream-play-icon" aria-hidden="true">&#9654;</span>
                         </a>
                     </div>
-                    <p class="stream-scroll-cue">Scroll into the TV <span aria-hidden="true">↓</span></p>
+                    <a class="stream-link-text stream-youtube-link" href="https://www.youtube.com/watch?v=VN4_wwz2oHs" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+                    <nav class="stream-performances" aria-label="Live Off the Floor performances">
+                        <a href="https://www.youtube.com/watch?v=VN4_wwz2oHs" data-performance="VN4_wwz2oHs" aria-current="true">
+                            <img src="https://i.ytimg.com/vi/VN4_wwz2oHs/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+                            <span>Still Had A Good Time</span>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=kmelVXM2wrI" data-performance="kmelVXM2wrI">
+                            <img src="https://i.ytimg.com/vi/kmelVXM2wrI/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+                            <span>At The Worst Times</span>
+                        </a>
+                        <a href="https://www.youtube.com/watch?v=RTV7D2iaT7U" data-performance="RTV7D2iaT7U">
+                            <img src="https://i.ytimg.com/vi/RTV7D2iaT7U/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+                            <span>Hope It Gets Better (It Has To)</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+            <div class="stream-travel" id="pullback" aria-hidden="true"></div>
+            <div class="stream-travel" id="passage" aria-hidden="true"></div>
+            <div class="stream-travel" id="stereo-approach" aria-hidden="true"></div>
+            <div id="listen" class="stream-stop stream-listen" role="region" aria-labelledby="listen-title" tabindex="-1">
+                <div class="stream-panel stream-listen-inner">
+                    <div class="stream-listen-players">
+                        <h2 id="listen-title">Listen to Two Weeks Notice</h2>
+                        <div id="album-players">
+                            <div class="player-tabs" role="tablist" aria-label="Listening platform" hidden>
+                                <button id="platform-tab-0" type="button" role="tab" aria-controls="platform-panel-0" aria-selected="true" tabindex="0">Spotify</button>
+                                <button id="platform-tab-1" type="button" role="tab" aria-controls="platform-panel-1" aria-selected="false" tabindex="-1">Apple Music</button>
+                            </div>
+                            <div class="focused-panel" id="platform-panel-0">
+                                <h3>Spotify</h3>
+                                <template>
+                                    <iframe src="https://open.spotify.com/embed/album/4H9qIaUgfiSg7yycOVRrJH?utm_source=generator&amp;theme=0" title="Two Weeks Notice by Thrifted Tease on Spotify" width="100%" height="500" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                                </template>
+                                <noscript>
+                                    <iframe src="https://open.spotify.com/embed/album/4H9qIaUgfiSg7yycOVRrJH?utm_source=generator&amp;theme=0" title="Two Weeks Notice by Thrifted Tease on Spotify" width="100%" height="500" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                                </noscript>
+                                <div class="player-mount"></div>
+                                <a href="https://open.spotify.com/album/4H9qIaUgfiSg7yycOVRrJH" target="_blank" rel="noopener noreferrer">Open in Spotify &nearr;</a>
+                            </div>
+                            <div class="focused-panel" id="platform-panel-1">
+                                <h3>Apple Music</h3>
+                                <template>
+                                    <iframe src="https://embed.music.apple.com/ca/album/two-weeks-notice/1847751617" title="Two Weeks Notice by Thrifted Tease on Apple Music" width="100%" height="500" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                                </template>
+                                <noscript>
+                                    <iframe src="https://embed.music.apple.com/ca/album/two-weeks-notice/1847751617" title="Two Weeks Notice by Thrifted Tease on Apple Music" width="100%" height="500" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                                </noscript>
+                                <div class="player-mount"></div>
+                                <a href="https://music.apple.com/ca/album/two-weeks-notice/1847751617" target="_blank" rel="noopener noreferrer">Open in Apple Music &nearr;</a>
+                            </div>
+                        </div>
+                        <a class="stream-link-text" href="https://www.youtube.com/watch?v=FJyYazo2MYc&amp;list=OLAK5uy_n5dUcOox-E0gKIWp_2AS5zV0j65J21Rhw" target="_blank" rel="noopener noreferrer">Open album playlist on YouTube</a>
+                    </div>
                 </div>
             </div>
         </div>
-        <header class="section-container stream-header">
-            <p class="stream-kicker">Thrifted Tease / Two Weeks Notice</p>
-            <h1 id="stream-title">Live Off the Floor</h1>
-            <p class="stream-subtitle">Three live performances from <em>Two Weeks Notice</em>.</p>
-            <a class="stream-watch stream-link-text" href="https://www.youtube.com/watch?v=VN4_wwz2oHs">Watch the performances</a>
-        </header>
-    </section>
-
-    <dialog id="performances" class="stream-theatre" aria-labelledby="performance-title">
-        <div class="section-container stream-shell stream-performance-inner">
-            <header class="stream-theatre-header">
-                <h2 id="performance-title">Live Off the Floor</h2>
-                <form method="dialog"><button type="submit" autofocus>Return to website</button></form>
-            </header>
-            <div class="stream-video">
-                <a class="stream-video-play" href="https://www.youtube.com/watch?v=VN4_wwz2oHs" aria-label="Play Still Had A Good Time">
-                    <img src="https://i.ytimg.com/vi/VN4_wwz2oHs/hqdefault.jpg" width="480" height="360" alt="">
-                    <span class="stream-play-icon" aria-hidden="true">&#9654;</span>
-                </a>
-            </div>
-            <a class="stream-link-text stream-youtube-link" href="https://www.youtube.com/watch?v=VN4_wwz2oHs" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
-            <nav class="stream-performances" aria-label="Live Off the Floor performances">
-                <a href="https://www.youtube.com/watch?v=VN4_wwz2oHs" data-performance="VN4_wwz2oHs" aria-current="true">
-                    <img src="https://i.ytimg.com/vi/VN4_wwz2oHs/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
-                    <span>Still Had A Good Time</span>
-                </a>
-                <a href="https://www.youtube.com/watch?v=kmelVXM2wrI" data-performance="kmelVXM2wrI">
-                    <img src="https://i.ytimg.com/vi/kmelVXM2wrI/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
-                    <span>At The Worst Times</span>
-                </a>
-                <a href="https://www.youtube.com/watch?v=RTV7D2iaT7U" data-performance="RTV7D2iaT7U">
-                    <img src="https://i.ytimg.com/vi/RTV7D2iaT7U/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
-                    <span>Hope It Gets Better (It Has To)</span>
-                </a>
-            </nav>
-        </div>
-    </dialog>
-    <div class="section-container stream-video-fallback">
-        <a class="stream-link-text" href="https://www.youtube.com/watch?v=VN4_wwz2oHs">Still Had A Good Time</a>
-        <a class="stream-link-text" href="https://www.youtube.com/watch?v=kmelVXM2wrI">At The Worst Times</a>
-        <a class="stream-link-text" href="https://www.youtube.com/watch?v=RTV7D2iaT7U">Hope It Gets Better (It Has To)</a>
-    </div>
-
-    <div id="listen" class="stream-listen" role="region" aria-labelledby="listen-title">
-        <div class="section-container stream-shell stream-listen-grid">
-            <div class="stream-listen-players">
-                <h2 id="listen-title">Listen</h2>
-                <div id="album-players">
-                    <div class="player-tabs" role="tablist" aria-label="Listening platform" hidden>
-                        <button id="platform-tab-0" type="button" role="tab" aria-controls="platform-panel-0" aria-selected="true" tabindex="0">Spotify</button>
-                        <button id="platform-tab-1" type="button" role="tab" aria-controls="platform-panel-1" aria-selected="false" tabindex="-1">Apple Music</button>
-                    </div>
-                    <div class="focused-panel" id="platform-panel-0">
-                        <h3>Spotify</h3>
-                        <template>
-                            <iframe src="https://open.spotify.com/embed/album/4H9qIaUgfiSg7yycOVRrJH?utm_source=generator&amp;theme=0" title="Two Weeks Notice by Thrifted Tease on Spotify" width="100%" height="500" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                        </template>
-                        <noscript>
-                            <iframe src="https://open.spotify.com/embed/album/4H9qIaUgfiSg7yycOVRrJH?utm_source=generator&amp;theme=0" title="Two Weeks Notice by Thrifted Tease on Spotify" width="100%" height="500" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                        </noscript>
-                        <div class="player-mount"></div>
-                        <a href="https://open.spotify.com/album/4H9qIaUgfiSg7yycOVRrJH" target="_blank" rel="noopener noreferrer">Open in Spotify &nearr;</a>
-                    </div>
-                    <div class="focused-panel" id="platform-panel-1">
-                        <h3>Apple Music</h3>
-                        <template>
-                            <iframe src="https://embed.music.apple.com/ca/album/two-weeks-notice/1847751617" title="Two Weeks Notice by Thrifted Tease on Apple Music" width="100%" height="500" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                        </template>
-                        <noscript>
-                            <iframe src="https://embed.music.apple.com/ca/album/two-weeks-notice/1847751617" title="Two Weeks Notice by Thrifted Tease on Apple Music" width="100%" height="500" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                        </noscript>
-                        <div class="player-mount"></div>
-                        <a href="https://music.apple.com/ca/album/two-weeks-notice/1847751617" target="_blank" rel="noopener noreferrer">Open in Apple Music &nearr;</a>
-                    </div>
-                </div>
-                <a class="stream-link-text" href="https://www.youtube.com/watch?v=FJyYazo2MYc&amp;list=OLAK5uy_n5dUcOox-E0gKIWp_2AS5zV0j65J21Rhw" target="_blank" rel="noopener noreferrer">Open album playlist on YouTube</a>
-            </div>
-            <picture class="stream-mirror" aria-hidden="true">
-                <source media="(max-width: 700px)" srcset="images/optimized/decor/melted-door-mobile.webp">
-                <img src="images/optimized/decor/melted-door-desktop.webp" width="400" height="600" alt="" loading="lazy" decoding="async">
-            </picture>
-        </div>
-    </div>
-</main>
+    </main>
     <footer class="footer"><p>&copy; 2026 Thrifted Tease. All rights reserved.</p></footer>
     <script src="js/main.js"></script>
     <script src="js/stream.js"></script>

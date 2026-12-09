@@ -1,0 +1,312 @@
+[
+  {
+    "id": "01-master-room",
+    "category": "rooms",
+    "master": "masters/rooms/01-master-room.png",
+    "web": "web/rooms/01-master-room.webp",
+    "width": 1600,
+    "height": 900,
+    "alpha": false,
+    "notes": "Original master composition; use as art direction, not a layered scene."
+  },
+  {
+    "id": "02-desert-lounge",
+    "category": "rooms",
+    "master": "masters/rooms/02-desert-lounge.png",
+    "web": "web/rooms/02-desert-lounge.webp",
+    "width": 1600,
+    "height": 900,
+    "alpha": false,
+    "notes": "Alternate opening room."
+  },
+  {
+    "id": "03-midnight-room",
+    "category": "rooms",
+    "master": "masters/rooms/03-midnight-room.png",
+    "web": "web/rooms/03-midnight-room.webp",
+    "width": 1600,
+    "height": 900,
+    "alpha": false,
+    "notes": "Darker room alternative."
+  },
+  {
+    "id": "04-tunnel-lounge",
+    "category": "rooms",
+    "master": "masters/rooms/04-tunnel-lounge.png",
+    "web": "web/rooms/04-tunnel-lounge.webp",
+    "width": 1600,
+    "height": 900,
+    "alpha": false,
+    "notes": "Deep passage and room composition."
+  },
+  {
+    "id": "05-midnight-transmission",
+    "category": "rooms",
+    "master": "masters/rooms/05-midnight-transmission.png",
+    "web": "web/rooms/05-midnight-transmission.webp",
+    "width": 1600,
+    "height": 900,
+    "alpha": false,
+    "notes": "Recommended visual direction for room and passage."
+  },
+  {
+    "id": "crt-01",
+    "category": "objects",
+    "master": "masters/objects/crt-01.png",
+    "web": "web/objects/crt-01.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Primary Watch hotspot; overlay a screen mask for video."
+  },
+  {
+    "id": "crt-02",
+    "category": "objects",
+    "master": "masters/objects/crt-02.png",
+    "web": "web/objects/crt-02.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Primary Watch hotspot; overlay a screen mask for video."
+  },
+  {
+    "id": "audio-console-01",
+    "category": "objects",
+    "master": "masters/objects/audio-console-01.png",
+    "web": "web/objects/audio-console-01.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Primary Listen hotspot; receiver and tube gear."
+  },
+  {
+    "id": "audio-console-02",
+    "category": "objects",
+    "master": "masters/objects/audio-console-02.png",
+    "web": "web/objects/audio-console-02.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Primary Listen hotspot; receiver and tube gear."
+  },
+  {
+    "id": "turntable-01",
+    "category": "objects",
+    "master": "masters/objects/turntable-01.png",
+    "web": "web/objects/turntable-01.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Listening room; floating record is baked in, separate before independent motion."
+  },
+  {
+    "id": "turntable-02",
+    "category": "objects",
+    "master": "masters/objects/turntable-02.png",
+    "web": "web/objects/turntable-02.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Listening room; floating record is baked in, separate before independent motion."
+  },
+  {
+    "id": "speakers-01",
+    "category": "objects",
+    "master": "masters/objects/speakers-01.png",
+    "web": "web/objects/speakers-01.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Flank audio console; pair may need splitting."
+  },
+  {
+    "id": "speakers-02",
+    "category": "objects",
+    "master": "masters/objects/speakers-02.png",
+    "web": "web/objects/speakers-02.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Flank audio console; pair may need splitting."
+  },
+  {
+    "id": "mirror-01",
+    "category": "objects",
+    "master": "masters/objects/mirror-01.png",
+    "web": "web/objects/mirror-01.webp",
+    "width": 825,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Wall decoration; subtle hover distortion."
+  },
+  {
+    "id": "mirror-02",
+    "category": "objects",
+    "master": "masters/objects/mirror-02.png",
+    "web": "web/objects/mirror-02.webp",
+    "width": 825,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Wall decoration; subtle hover distortion."
+  },
+  {
+    "id": "lamp-01",
+    "category": "objects",
+    "master": "masters/objects/lamp-01.png",
+    "web": "web/objects/lamp-01.webp",
+    "width": 825,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Ambient lighting; optional click to dim overlay."
+  },
+  {
+    "id": "lamp-02",
+    "category": "objects",
+    "master": "masters/objects/lamp-02.png",
+    "web": "web/objects/lamp-02.webp",
+    "width": 825,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Ambient lighting; optional click to dim overlay."
+  },
+  {
+    "id": "door-01",
+    "category": "objects",
+    "master": "masters/objects/door-01.png",
+    "web": "web/objects/door-01.webp",
+    "width": 825,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Passage motif; use as optional Listen shortcut only if spatially clear."
+  },
+  {
+    "id": "door-02",
+    "category": "objects",
+    "master": "masters/objects/door-02.png",
+    "web": "web/objects/door-02.webp",
+    "width": 825,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Passage motif; use as optional Listen shortcut only if spatially clear."
+  },
+  {
+    "id": "chair-hat-case-01",
+    "category": "objects",
+    "master": "masters/objects/chair-hat-case-01.png",
+    "web": "web/objects/chair-hat-case-01.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Foreground decoration; parallax; grouped objects."
+  },
+  {
+    "id": "chair-hat-case-02",
+    "category": "objects",
+    "master": "masters/objects/chair-hat-case-02.png",
+    "web": "web/objects/chair-hat-case-02.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": true,
+    "notes": "Foreground decoration; parallax; grouped objects."
+  },
+  {
+    "id": "double-clock",
+    "category": "artwork",
+    "master": "masters/artwork/double-clock.png",
+    "web": "web/artwork/double-clock.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": false,
+    "notes": "Passage wall art or gallery."
+  },
+  {
+    "id": "warped-clock",
+    "category": "artwork",
+    "master": "masters/artwork/warped-clock.png",
+    "web": "web/artwork/warped-clock.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": false,
+    "notes": "Clock wall art or optional time easter egg."
+  },
+  {
+    "id": "cosmic-clock",
+    "category": "artwork",
+    "master": "masters/artwork/cosmic-clock.png",
+    "web": "web/artwork/cosmic-clock.webp",
+    "width": 1100,
+    "height": 619,
+    "alpha": false,
+    "notes": "Passage transition or gallery."
+  },
+  {
+    "id": "timekeeper",
+    "category": "artwork",
+    "master": "masters/artwork/timekeeper.png",
+    "web": "web/artwork/timekeeper.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": false,
+    "notes": "Optional gallery or hidden artwork, not a default room occupant."
+  },
+  {
+    "id": "melting-clock",
+    "category": "artwork",
+    "master": "masters/artwork/melting-clock.png",
+    "web": "web/artwork/melting-clock.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": false,
+    "notes": "Gallery or framed artwork."
+  },
+  {
+    "id": "radio-closeup",
+    "category": "artwork",
+    "master": "masters/artwork/radio-closeup.png",
+    "web": "web/artwork/radio-closeup.webp",
+    "width": 1100,
+    "height": 825,
+    "alpha": false,
+    "notes": "Listening approach reference or alternate full scene."
+  },
+  {
+    "id": "radio-wall",
+    "category": "artwork",
+    "master": "masters/artwork/radio-wall.png",
+    "web": "web/artwork/radio-wall.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": false,
+    "notes": "Optional listening room backdrop or gallery."
+  },
+  {
+    "id": "crt-dark",
+    "category": "artwork",
+    "master": "masters/artwork/crt-dark.png",
+    "web": "web/artwork/crt-dark.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": false,
+    "notes": "Optional transition or gallery."
+  },
+  {
+    "id": "crt-orange",
+    "category": "artwork",
+    "master": "masters/artwork/crt-orange.png",
+    "web": "web/artwork/crt-orange.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": false,
+    "notes": "Alternate Watch approach or gallery."
+  },
+  {
+    "id": "crt-stool",
+    "category": "artwork",
+    "master": "masters/artwork/crt-stool.png",
+    "web": "web/artwork/crt-stool.webp",
+    "width": 880,
+    "height": 1100,
+    "alpha": false,
+    "notes": "Minimal alternative room or gallery."
+  }
+]
