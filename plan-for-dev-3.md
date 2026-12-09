@@ -7,7 +7,7 @@ Dev 3 is a focused decorative pass using seven existing generated assets. It doe
 - Stream: hypnotic television beside YouTube; melted-door cutout below the album/player composition.
 - Media: desert-broadcast television beside the archive introduction.
 - Shows: punch clock beside the introduction; low-opacity departure ticket at Past Shows.
-- Merch: mushroom brogues beside the introduction; open briefcase in the Shopify callout.
+- Merch: mushroom brogues beside the introduction; open briefcase in the launch-status callout. Square product links and approved product photography remain required inputs.
 - Homepage, navigation, media grids, show rows, product cards, and player controls remain undecorated.
 
 ## Delivery rules

@@ -25,8 +25,8 @@ The older strict roadmap estimates 38–64 hours for a fuller redesign, or rough
 | Foundation | Four static pages, shared styles/scripts, optimized media, deferred desktop hero video | Keep it; verify in browsers rather than rebuild |
 | Local links | Static inspection found no missing local HTML/CSS asset targets or local HTML anchors | Repeat after edits and on the deployed site; this does not prove external links or rendering work |
 | Shows | Four dates from April–July 2026 still appear under upcoming shows; empty state is commented out | Publish confirmed future dates only, or activate the honest empty state; do not treat unconfirmed old entries as verified past gigs |
-| Merch | Three CSS shirt mockups, no product prices, Shopify links on merch and the homepage | Confirm actual launch inventory, replace mockups with real photos, connect and test Square |
-| Media | 63 image elements, seven playlist-based embeds, generic captions, empty Sneaky Dees section | Select a small accurate set; use verified video IDs and remove empty sections |
+| Merch | Mockups and Shopify links removed; no product catalogue or Square links are present | Confirm actual launch inventory, add real photos and product details, connect and test Square |
+| Media | Curated archive sections remain; empty sections and playlist-position video embeds are removed | Add only verified video IDs later, if they are approved for launch |
 | Branding | Existing logos/photos; current CSS is navy, rust, parchment, and teal | Ask for current assets and colour input; do one bounded visual pass, not a complete identity exercise |
 | Accessibility | Four unnamed hamburger buttons; toggle does not expose expanded state; reduced-motion handling exists for video but not the general reveal/smooth-scroll behaviour | Fix menu naming/state, keyboard visibility and access, and reduced motion; verify contrast |
 | Photo viewer | Photos link to full images in new tabs; no lightbox implementation in the shared script | Keep usable direct image links at launch; defer a custom viewer |

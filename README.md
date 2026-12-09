@@ -87,7 +87,7 @@ The main landing page includes:
 
 ### `media.html`
 
-The media page is no longer a placeholder gallery.
+The media page is a curated archive rather than a placeholder gallery.
 
 It now includes:
 
@@ -109,17 +109,17 @@ The shows page includes:
 - a styled table of upcoming dates
 - CTA buttons for ticket links
 
-Note: the show entries are currently static sample entries and the hero still uses a placeholder background image.
+Note: show information is maintained as static HTML and must be reviewed before each launch update.
 
 ### `merch.html`
 
 The merch page includes:
 
 - a dedicated hero section
-- a product card grid
-- links out to the Shopify store
+- a launch-safe merch introduction
+- a direct contact path while Square catalogue links are being prepared
 
-Note: the merch page still uses placeholder product imagery and sample item copy.
+Square product photos, prices, sizes, inventory, and checkout links are not yet present in this repository.
 
 ## Technical Features
 
@@ -293,7 +293,7 @@ The repo currently includes these local band images:
 
 - `index.html` uses optimized JPG derivatives instead of the original full-size photos
 - `media.html` uses optimized JPG derivatives plus embedded YouTube content
-- `shows.html` and `merch.html` still reference placeholder imagery in their page-specific inline styles and cards
+- `shows.html` uses decorative archive artwork; `merch.html` intentionally contains no fictional product imagery or checkout URLs
 
 ### Historical hero video policy (retired)
 
@@ -333,15 +333,15 @@ Existing hooks and structure make the following straightforward to add later:
 | Issue | Status | Notes |
 |---|---|---|
 | Media photo viewer | Implemented | Grouped navigation, keyboard controls, modal focus, and original-image fallback |
-| Shows page background image | Placeholder | `shows.html` still uses a placeholder hero image |
-| Merch imagery and product copy | Placeholder | `merch.html` still uses sample merch content |
+| Shows page background image | Decorative asset | Verify the current artwork remains approved before launch |
+| Merch catalogue and checkout | Blocked on band inputs | Add approved product photos, product details, and Square payment links |
 | Large media archive folders still need optimization | Known | Homepage and `media.html` are optimized, but the archive source folders still contain large originals |
 
 ## Future Development
 
 Potential next steps:
 
-- replace placeholder visuals on `shows.html` and `merch.html`
+- add approved merch visuals and Square checkout links when the catalogue is ready
 - connect analytics to a real provider
 - curate permanent video IDs for the media archive's existing playlist embeds
 - add Open Graph and richer per-page meta tags

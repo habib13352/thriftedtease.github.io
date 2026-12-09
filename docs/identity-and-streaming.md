@@ -70,5 +70,5 @@ python scripts/verify-identity.py
 
 Both suites passed. Identity checks cover all five pages at 1440x900, 390x844, and 844x390: overflow, missing local assets, page errors, streaming routes, iframe sizing and titles, phone-specific landscape downloads, and blocked-third-party/no-JavaScript fallback links. Screenshots are saved under ignored .cache/identity-qa/. Door checks cover scroll direction, resize, legacy #listen, keyboard skip navigation, motion preferences, static fallbacks, and secondary-page mobile navigation.
 
-Main text/button contrast pairs pass WCAG AA (ink/paper 15.38:1, muted dark/paper 6.14:1, cream/red 5.94:1); this is not a full accessibility audit. Physical phone performance and Safari/iOS still require device review. Existing show dates, merchandise placeholder products, and media content were preserved.
+Main text/button contrast pairs pass WCAG AA (ink/paper 15.38:1, muted dark/paper 6.14:1, cream/red 5.94:1); this is not a full accessibility audit. Physical phone performance and Safari/iOS still require device review. Existing show dates and curated media content were preserved; fictional merch products and the former Shopify presentation have been removed pending Square catalogue data.
 
