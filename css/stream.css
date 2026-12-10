@@ -47,7 +47,8 @@
     text-align: center;
 }
 .stream-object-tv { inset: 38% 57% 26% 13%; }
-.stream-object-stereo { inset: 35% 23% 47% 55%; }
+.stream-object-stereo { inset: 35% 23% 42% 55%; }
+.stream-object-stereo > span { position: absolute; bottom: 21.74%; }
 .stream-preview {
     z-index: 1;
     overflow: hidden;
@@ -74,17 +75,82 @@
     opacity: .34;
 }
 .stream-preview-listen {
-    inset: 40% 29% 56% 65.5%;
-    display: grid;
-    place-items: center;
-    background: var(--ink);
-    color: var(--stream-cream);
-    font: 600 clamp(.55rem, 1vw, .9rem) var(--font-display);
-    overflow: clip;
+    inset: 0;
+    overflow: visible;
 }
-.stream-preview-listen > span { z-index: 1; background: var(--ink); padding-inline: .35em; text-align: center; }
-.stream-preview-listen .stream-preview-mount { background: var(--ink); }
-.stream-preview-listen .stream-preview-mount iframe { opacity: 0; }
+.stream-record-sleeve {
+    position: absolute;
+    left: 72%;
+    top: 45%;
+    width: 4.2%;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    padding: 1px;
+    border: 1px solid #cbb795;
+    background: #e5d9c2;
+    box-shadow: 2px 3px 3px #15131166;
+    transform: translate(-8%, -8%) rotate(-7deg);
+    transform-origin: center bottom;
+    z-index: 2;
+}
+.stream-preview-cover { display: block; width: 100%; height: auto; filter: sepia(.15) saturate(.8); }
+.stream-record-flight {
+    position: absolute;
+    left: 57%;
+    top: 37.4%;
+    width: 4.6%;
+    aspect-ratio: 1;
+    z-index: 3;
+}
+.stream-record-plane { width: 100%; height: 100%; transform: scaleY(.23); }
+.stream-record-disc {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, #24211c 0 3%, #383229 3.5% 4%, #24211c 4.5% 7%);
+    box-shadow: inset 0 0 0 1px #171412;
+    animation: stream-vinyl-spin 1.8s linear infinite paused;
+}
+.stream-record-disc::before {
+    content: '';
+    position: absolute;
+    inset: 34%;
+    border-radius: 50%;
+    background: #b65b2d;
+    border: 1px solid #d2ae76;
+}
+.stream-record-disc::after {
+    content: '';
+    position: absolute;
+    top: 43%;
+    left: 48%;
+    width: 5%;
+    height: 14%;
+    background: #e5d9c2;
+    border-radius: 1px;
+}
+.stream-preview-listen.is-playing.is-record-loaded .stream-record-disc { animation-play-state: running; }
+.stream-record-shelf-lip {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: url('../images/optimized/stream/room-illustrated.webp') center / 100% 100%;
+    clip-path: polygon(71.3% 52.1%, 77.4% 52.1%, 77.4% 53.3%, 71.3% 53.3%);
+}
+@keyframes stream-vinyl-spin { to { transform: rotate(360deg); } }
+.stream-preview-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+.stream-preview-listen .stream-preview-mount { opacity: 0; }
 
 .stream-stop {
     scroll-margin-top: var(--stream-nav-height);
@@ -324,7 +390,8 @@
 
 @media (max-width: 600px) {
     .stream-object-tv { inset: 37% 56% 25% 12%; }
-    .stream-object-stereo { inset: 30% 22% 46% 54%; }
+    .stream-object-stereo { inset: 30% 22% 42% 54%; }
+    .stream-object-stereo > span { bottom: 14.29%; }
     .stream-interactive .stream-device-tv { width: min(100%, 470px); aspect-ratio: 1.28; }
     .stream-device-tv .stream-device-art { width: 144%; left: -23%; }
     .stream-interactive .stream-video { inset-inline: 5% 21%; }
@@ -461,6 +528,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .stream-record-disc { animation: none; }
     .stream-room, .stream-preview { transition: none; }
     .stream-interactive .stream-stop:not([hidden]) { animation: none; }
     .stream-interactive[data-view] .stream-room { transform: none; }

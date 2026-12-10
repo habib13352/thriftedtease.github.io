@@ -50,14 +50,21 @@
                     <span class="stream-preview-swirl"></span>
                 </div>
                 <div class="stream-preview stream-preview-listen" aria-hidden="true">
-                    <div class="stream-preview-mount"></div>
-                    <span>Two Weeks Notice</span>
+                    <div class="stream-preview-mount" aria-hidden="true"></div>
+                    <div class="stream-record-sleeve" aria-hidden="true">
+                        <img class="stream-preview-cover" src="images/door/album.webp" width="800" height="800" alt="">
+                    </div>
+                    <div class="stream-record-flight" aria-hidden="true">
+                        <div class="stream-record-plane"><div class="stream-record-disc"></div></div>
+                    </div>
+                    <div class="stream-record-shelf-lip" aria-hidden="true"></div>
+                    <span class="stream-preview-status" id="stream-listen-preview-status" role="status" aria-live="polite" aria-atomic="true">Open stereo to listen</span>
                 </div>
                 <a class="stream-object stream-object-tv" href="stream.html#watch" aria-label="Watch Live Off the Floor">
                     <span>Watch</span>
                     <span class="stream-sound-hint">Open TV to play with sound</span>
                 </a>
-                <a class="stream-object stream-object-stereo" href="stream.html#listen" aria-label="Listen to Two Weeks Notice"><span>Listen</span></a>
+                <a class="stream-object stream-object-stereo" href="stream.html#listen" aria-label="Listen to Two Weeks Notice" aria-describedby="stream-listen-preview-status"><span>Listen</span></a>
             </div>
         </div>
         <div class="stream-beats">

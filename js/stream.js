@@ -119,20 +119,88 @@
         });
     }
 
+    function endPreviewPlayback(session) {
+        clearTimeout(session.timer);
+        clearTimeout(session.limit);
+        clearTimeout(session.startupLimit);
+        const controller = session.controller;
+        session.controller = undefined;
+        session.ended = true;
+        controller?.destroy();
+        session.mount.replaceChildren();
+        session.overlay.classList.remove('is-playing');
+        if (session.view === 'listen') {
+            session.overlay.querySelector('.stream-preview-status').textContent = 'Open stereo to listen';
+        }
+    }
+
+    function resetRecordScene(overlay) {
+        clearTimeout(overlay.recordReset);
+        overlay.recordAnimations?.forEach(animation => animation.cancel());
+        overlay.recordAnimations = [];
+        overlay.classList.remove('is-record-loaded');
+    }
+
+    function animateRecordScene(overlay) {
+        resetRecordScene(overlay);
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            overlay.classList.add('is-record-loaded');
+            return;
+        }
+        const sleeve = overlay.querySelector('.stream-record-sleeve');
+        const flight = overlay.querySelector('.stream-record-flight');
+        const plane = overlay.querySelector('.stream-record-plane');
+        const timing = { duration: 1400, fill: 'forwards', easing: 'ease-in-out' };
+        const animations = [
+            sleeve.animate([
+                { transform: 'translate(0, 0) skewY(-6deg) scaleX(.16)', clipPath: 'inset(0 65% 0 0)', offset: 0 },
+                { transform: 'translate(-8%, -8%) rotate(-7deg)', clipPath: 'inset(0)', offset: .4 },
+                { transform: 'translate(-8%, -8%) rotate(-7deg)', clipPath: 'inset(0)', offset: 1 }
+            ], timing),
+            flight.animate([
+                { left: '72%', top: '45%', opacity: 0, zIndex: 1, offset: 0 },
+                { left: '72%', top: '45%', opacity: 0, zIndex: 1, offset: .35 },
+                { left: '71%', top: '34%', opacity: 1, zIndex: 3, offset: .6 },
+                { left: '63%', top: '31%', opacity: 1, zIndex: 3, offset: .8 },
+                { left: '57%', top: '37.4%', opacity: 1, zIndex: 3, offset: 1 }
+            ], timing),
+            plane.animate([
+                { transform: 'scaleY(1)', offset: 0 },
+                { transform: 'scaleY(1)', offset: .6 },
+                { transform: 'scaleY(.23)', offset: 1 }
+            ], timing)
+        ];
+        overlay.recordAnimations = animations;
+        Promise.all(animations.map(animation => animation.finished)).then(() => {
+            if (preview?.overlay === overlay && overlay.recordAnimations === animations) {
+                overlay.classList.add('is-record-loaded');
+            }
+        }).catch(() => { /* Cancellation is expected when leaving or restarting the preview. */ });
+    }
+
     function stopPreview() {
         if (!preview) return;
         const session = preview;
         preview = undefined;
-        clearTimeout(session.timer);
-        clearTimeout(session.limit);
-        session.controller?.destroy();
-        session.mount.replaceChildren();
+        endPreviewPlayback(session);
         session.overlay.classList.remove('is-previewing', 'is-audio-blocked');
+        if (session.view === 'listen') {
+            session.overlay.setAttribute('aria-hidden', 'true');
+            session.overlay.recordAnimations?.forEach(animation => animation.pause());
+            const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220;
+            session.overlay.recordReset = setTimeout(() => resetRecordScene(session.overlay), delay);
+        }
     }
 
     async function startPlayback(session) {
         const startLimit = () => {
-            if (preview === session && !session.limit) session.limit = setTimeout(stopPreview, 10000);
+            if (preview !== session || session.ended || session.limit) return;
+            if (session.view === 'listen') {
+                clearTimeout(session.startupLimit);
+                session.overlay.classList.add('is-playing');
+                session.overlay.querySelector('.stream-preview-status').textContent = 'Playing preview';
+                session.limit = setTimeout(() => endPreviewPlayback(session), 10000);
+            } else session.limit = setTimeout(stopPreview, 10000);
         };
         if (session.view === 'watch') {
             youtubeAPI ??= window.YT?.Player ? Promise.resolve(window.YT) :
@@ -165,24 +233,34 @@
 
         spotifyAPI ??= providerScript('https://open.spotify.com/embed/iframe-api/v1', 'onSpotifyIframeApiReady', api => api);
         const api = await spotifyAPI;
-        if (preview !== session) return;
+        if (preview !== session || session.ended) return;
         const placeholder = document.createElement('div');
         session.mount.append(placeholder);
         api.createController(placeholder, { url: albumURL, width: 300, height: 152 }, controller => {
-            if (preview !== session) {
+            if (preview !== session || session.ended) {
                 controller.destroy();
                 return;
             }
             session.controller = controller;
             session.mount.querySelector('iframe')?.setAttribute('tabindex', '-1');
             controller.addListener('ready', () => {
-                if (preview === session) controller.play();
+                if (preview === session && !session.ended) {
+                    try { controller.play(); }
+                    catch { endPreviewPlayback(session); }
+                }
             });
             controller.addListener('playback_started', startLimit);
+            controller.addListener('playback_update', event => {
+                if (preview !== session || session.ended || !session.limit) return;
+                const playing = !event.data.isPaused && !event.data.isBuffering;
+                session.overlay.classList.toggle('is-playing', playing);
+                session.overlay.querySelector('.stream-preview-status').textContent = playing ? 'Playing preview' : 'Open stereo to listen';
+            });
         });
     }
 
     function showPreview(view) {
+        if (preview?.view === view) return;
         stopPreview();
         if (currentView) return;
         const overlay = stage.querySelector(`.stream-preview-${view}`);
@@ -190,10 +268,17 @@
         const session = { view, overlay, mount };
         preview = session;
         if (view === 'watch') mount.style.setProperty('--stream-poster', `url("${poster.src}")`);
+        else {
+            overlay.setAttribute('aria-hidden', 'false');
+            overlay.querySelector('.stream-preview-status').textContent = 'Open stereo to listen';
+            // Clean up blocked, stalled, or failed startup attempts without hiding the sleeve.
+            session.startupLimit = setTimeout(() => endPreviewPlayback(session), 6000);
+        }
         overlay.classList.add('is-previewing');
+        if (view === 'listen') animateRecordScene(overlay);
         session.timer = setTimeout(() => {
             startPlayback(session).catch(() => {
-                // The stage still shows a poster or album title without the provider.
+                if (preview === session) endPreviewPlayback(session);
             });
         }, 260);
     }
@@ -232,6 +317,12 @@
             if (event.pointerType === 'mouse') showPreview(view);
         });
         link.addEventListener('pointerleave', stopPreview);
+        if (view === 'listen') {
+            link.addEventListener('focus', () => {
+                if (link.matches(':focus-visible')) showPreview(view);
+            });
+            link.addEventListener('blur', stopPreview);
+        }
         link.addEventListener('click', event => {
             if (!plainClick(event)) return;
             event.preventDefault();
