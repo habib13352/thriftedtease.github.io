@@ -147,27 +147,30 @@
             overlay.classList.add('is-record-loaded');
             return;
         }
-        const sleeve = overlay.querySelector('.stream-record-sleeve');
+        const room = overlay.closest('.stream-room');
+        const sleeve = room.querySelector('.stream-record-sleeve');
+        const style = getComputedStyle(room);
+        const anchor = name => style.getPropertyValue(`--record-${name}`).trim();
         const flight = overlay.querySelector('.stream-record-flight');
         const plane = overlay.querySelector('.stream-record-plane');
         const timing = { duration: 1400, fill: 'forwards', easing: 'ease-in-out' };
         const animations = [
             sleeve.animate([
-                { transform: 'translate(0, 0) skewY(-6deg) scaleX(.16)', clipPath: 'inset(0 65% 0 0)', offset: 0 },
-                { transform: 'translate(-8%, -8%) rotate(-7deg)', clipPath: 'inset(0)', offset: .4 },
-                { transform: 'translate(-8%, -8%) rotate(-7deg)', clipPath: 'inset(0)', offset: 1 }
+                { transform: 'skewY(-8deg) scaleX(.16)', offset: 0 },
+                { transform: 'translate(-30%, -8%) skewY(-8deg) scaleX(.24)', offset: .4 },
+                { transform: 'translate(-30%, -8%) skewY(-8deg) scaleX(.24)', offset: 1 }
             ], timing),
             flight.animate([
-                { left: '72%', top: '45%', opacity: 0, zIndex: 1, offset: 0 },
-                { left: '72%', top: '45%', opacity: 0, zIndex: 1, offset: .35 },
-                { left: '71%', top: '34%', opacity: 1, zIndex: 3, offset: .6 },
-                { left: '63%', top: '31%', opacity: 1, zIndex: 3, offset: .8 },
-                { left: '57%', top: '37.4%', opacity: 1, zIndex: 3, offset: 1 }
+                { left: anchor('shelf-x'), top: anchor('shelf-y'), opacity: 0, zIndex: 1, offset: 0 },
+                { left: anchor('shelf-x'), top: anchor('shelf-y'), opacity: 0, zIndex: 1, offset: .35 },
+                { left: anchor('lift-x'), top: anchor('lift-y'), opacity: 1, zIndex: 3, offset: .6 },
+                { left: anchor('mid-x'), top: anchor('mid-y'), opacity: 1, zIndex: 3, offset: .8 },
+                { left: anchor('player-x'), top: anchor('player-y'), opacity: 1, zIndex: 3, offset: 1 }
             ], timing),
             plane.animate([
                 { transform: 'scaleY(1)', offset: 0 },
                 { transform: 'scaleY(1)', offset: .6 },
-                { transform: 'scaleY(.23)', offset: 1 }
+                { transform: `scaleY(${anchor('plane-scale')})`, offset: 1 }
             ], timing)
         ];
         overlay.recordAnimations = animations;
@@ -188,6 +191,14 @@
             session.overlay.setAttribute('aria-hidden', 'true');
             session.overlay.recordAnimations?.forEach(animation => animation.pause());
             const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220;
+            if (delay) {
+                const sleeve = session.overlay.closest('.stream-room').querySelector('.stream-record-sleeve');
+                const returning = sleeve.animate([
+                    { transform: getComputedStyle(sleeve).transform },
+                    { transform: 'skewY(-8deg) scaleX(.16)' }
+                ], { duration: delay, fill: 'forwards', easing: 'ease-out' });
+                session.overlay.recordAnimations?.push(returning);
+            }
             session.overlay.recordReset = setTimeout(() => resetRecordScene(session.overlay), delay);
         }
     }
@@ -360,7 +371,11 @@
         if (height) receiverScreen.style.setProperty('--receiver-scale', Math.min(1, height / 152));
     }
     measureNav();
-    addEventListener('resize', measureNav);
+    addEventListener('resize', () => {
+        stopPreview();
+        resetRecordScene(stage.querySelector('.stream-preview-listen'));
+        measureNav();
+    });
     if ('ResizeObserver' in window) new ResizeObserver(fitReceiverPlayer).observe(receiverScreen);
     journey.classList.add('stream-interactive');
     showView();

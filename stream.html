@@ -18,7 +18,8 @@
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/identity.css">
     <link rel="stylesheet" href="css/stream.css">
-    <link rel="preload" as="image" href="images/optimized/stream/room-illustrated.webp">
+    <link rel="preload" as="image" href="images/optimized/stream/room-empty-desktop.webp" media="(orientation: landscape)">
+    <link rel="preload" as="image" href="images/optimized/stream/room-empty-portrait.webp" media="(orientation: portrait)">
 </head>
 <body class="page-stream">
 <nav class="navbar">
@@ -43,29 +44,40 @@
     </nav>
     <main class="stream-journey">
         <div class="stream-stage" id="room">
+          <div class="stream-scene">
             <div class="stream-room">
-                <img class="stream-room-art" src="images/optimized/stream/room-illustrated.webp" width="1672" height="941" alt="Vintage illustrated lounge with a spiral-screen television, stereo and a red door opening onto a sunlit desert">
+                <picture class="stream-room-picture">
+                    <source media="(orientation: portrait)" srcset="images/optimized/stream/room-empty-portrait.webp" width="854" height="1842">
+                    <img class="stream-room-art" src="images/optimized/stream/room-empty-desktop.webp" width="1672" height="941" alt="Vintage illustrated lounge with a spiral-screen television, stereo, empty turntable and a red door opening onto a sunlit desert">
+                </picture>
                 <div class="stream-preview stream-preview-watch" aria-hidden="true">
                     <div class="stream-preview-mount"></div>
                     <span class="stream-preview-swirl"></span>
                 </div>
                 <div class="stream-preview stream-preview-listen" aria-hidden="true">
                     <div class="stream-preview-mount" aria-hidden="true"></div>
-                    <div class="stream-record-sleeve" aria-hidden="true">
-                        <img class="stream-preview-cover" src="images/door/album.webp" width="800" height="800" alt="">
-                    </div>
                     <div class="stream-record-flight" aria-hidden="true">
                         <div class="stream-record-plane"><div class="stream-record-disc"></div></div>
                     </div>
-                    <div class="stream-record-shelf-lip" aria-hidden="true"></div>
                     <span class="stream-preview-status" id="stream-listen-preview-status" role="status" aria-live="polite" aria-atomic="true">Open stereo to listen</span>
                 </div>
+                <div class="stream-record-slot" aria-hidden="true"></div>
+                <div class="stream-record-sleeve" aria-hidden="true">
+                    <img class="stream-preview-cover" src="images/optimized/stream/album-sleeve-illustrated.webp" width="384" height="384" alt="">
+                    <span class="stream-record-spine">Two Weeks Notice</span>
+                </div>
+                <div class="stream-record-shelf-lip" aria-hidden="true"></div>
                 <a class="stream-object stream-object-tv" href="stream.html#watch" aria-label="Watch Live Off the Floor">
                     <span>Watch</span>
                     <span class="stream-sound-hint">Open TV to play with sound</span>
                 </a>
                 <a class="stream-object stream-object-stereo" href="stream.html#listen" aria-label="Listen to Two Weeks Notice" aria-describedby="stream-listen-preview-status"><span>Listen</span></a>
+                <a class="stream-shoes" href="shows.html" aria-label="Explore more: Upcoming Shows">
+                    <img src="images/optimized/stream/entrance-shoes.webp" width="384" height="192" alt="" decoding="async">
+                    <span class="stream-shoes-label">Explore more</span>
+                </a>
             </div>
+          </div>
         </div>
         <div class="stream-beats">
             <div id="watch" class="stream-stop stream-watch" role="region" aria-labelledby="performance-title" tabindex="-1">

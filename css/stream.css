@@ -7,18 +7,40 @@
     color: var(--stream-cream);
 }
 
-.stream-journey { padding-top: var(--stream-nav-height); }
-.stream-stage { background: var(--ink); scroll-margin-top: var(--stream-nav-height); }
+.stream-journey { padding-top: 0; }
+.stream-stage { position: relative; height: 100svh; overflow: clip; background: var(--ink); scroll-margin-top: var(--stream-nav-height); }
+.stream-scene {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    /* Overscan the entire scene to crop the artwork's printed outer border. */
+    width: max(104vw, calc(104svh * 1672 / 941));
+    aspect-ratio: 1672 / 941;
+    transform: translate(-50%, -50%);
+}
 
 .stream-room {
     position: relative;
-    width: min(100%, 1600px);
-    margin-inline: auto;
-    aspect-ratio: 16 / 9;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: inherit;
+    --room-art: url('../images/optimized/stream/room-empty-desktop.webp');
+    --record-shelf-x: 73.2%;
+    --record-shelf-y: 45.4%;
+    --record-lift-x: 71%;
+    --record-lift-y: 34%;
+    --record-mid-x: 63%;
+    --record-mid-y: 31%;
+    --record-player-x: 57.3%;
+    --record-player-y: 37.2%;
+    --record-size: 5.7%;
+    --sleeve-size: 4.2%;
+    --record-plane-scale: .2;
+    --shelf-lip: polygon(71.3% 52.1%, 77.4% 52.1%, 77.4% 53.3%, 71.3% 53.3%);
     transition: transform 720ms cubic-bezier(.22,.7,.25,1), opacity 500ms ease;
 }
 
-.stream-room-art { display: block; width: 100%; height: 100%; }
+.stream-room-art, .stream-room-picture { display: block; width: 100%; height: 100%; }
 .stream-object, .stream-preview { position: absolute; }
 .stream-object {
     display: grid;
@@ -46,9 +68,44 @@
     display: block;
     text-align: center;
 }
-.stream-object-tv { inset: 38% 57% 26% 13%; }
+.stream-object-tv { inset: 38% 57% 26% 14.5%; }
 .stream-object-stereo { inset: 35% 23% 42% 55%; }
 .stream-object-stereo > span { position: absolute; bottom: 21.74%; }
+.stream-shoes {
+    position: absolute;
+    z-index: 5;
+    right: max(6%, calc(50% - 50vw + 20px));
+    top: 72%;
+    width: 8.5%;
+    min-width: 52px;
+    min-height: 44px;
+    text-decoration: none;
+}
+.stream-shoes img { display: block; width: 100%; height: auto; }
+.stream-shoes-label {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    margin-bottom: .3rem;
+    padding: .4rem .65rem;
+    width: max-content;
+    border: 1px solid var(--paper);
+    border-radius: 2px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: .75rem;
+    line-height: 1.2;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 160ms ease, visibility 160ms ease;
+}
+.stream-shoes:hover .stream-shoes-label,
+.stream-shoes:focus-visible .stream-shoes-label { opacity: 1; visibility: visible; }
+.stream-shoes:hover .stream-shoes-label { background: var(--action-red); }
+.stream-interactive[data-view] .stream-shoes { visibility: hidden; }
+@media (hover: none) {
+    .stream-shoes-label { opacity: 1; visibility: visible; }
+}
 .stream-preview {
     z-index: 1;
     overflow: hidden;
@@ -71,7 +128,7 @@
 }
 .stream-preview-mount { background: var(--stream-poster) center / cover; }
 .stream-preview-swirl {
-    background: url('../images/optimized/stream/room-illustrated.webp') 21.94% 57.88% / 571.43% 378.79%;
+    background: var(--room-art) 21.94% 57.88% / 571.43% 378.79%;
     opacity: .34;
 }
 .stream-preview-listen {
@@ -79,30 +136,33 @@
     overflow: visible;
 }
 .stream-record-sleeve {
+    pointer-events: none;
     position: absolute;
-    left: 72%;
-    top: 45%;
-    width: 4.2%;
+    left: var(--record-shelf-x);
+    top: var(--record-shelf-y);
+    width: var(--sleeve-size);
     aspect-ratio: 1;
     box-sizing: border-box;
     padding: 1px;
     border: 1px solid #cbb795;
     background: #e5d9c2;
     box-shadow: 2px 3px 3px #15131166;
-    transform: translate(-8%, -8%) rotate(-7deg);
-    transform-origin: center bottom;
+    transform: skewY(-8deg) scaleX(.16);
+    transform-origin: left bottom;
     z-index: 2;
 }
-.stream-preview-cover { display: block; width: 100%; height: auto; filter: sepia(.15) saturate(.8); }
+.stream-record-slot { position: absolute; pointer-events: none; left: var(--record-shelf-x); top: var(--record-shelf-y); width: calc(var(--sleeve-size) * .16); aspect-ratio: .16; background: #171412; transform: skewY(-8deg); transform-origin: left bottom; z-index: 1; }
+.stream-preview-cover { display: block; width: 100%; height: auto; }
+.stream-record-spine { position: absolute; inset: 0 auto 0 0; width: 28%; writing-mode: vertical-rl; overflow: hidden; background: #ac351e; color: #e5d9c2; font: 700 clamp(4px, .5vw, 8px)/1.3 Georgia, serif; }
 .stream-record-flight {
     position: absolute;
-    left: 57%;
-    top: 37.4%;
-    width: 4.6%;
+    left: var(--record-player-x);
+    top: var(--record-player-y);
+    width: var(--record-size);
     aspect-ratio: 1;
     z-index: 3;
 }
-.stream-record-plane { width: 100%; height: 100%; transform: scaleY(.23); }
+.stream-record-plane { width: 100%; height: 100%; transform: scaleY(var(--record-plane-scale)); }
 .stream-record-disc {
     position: relative;
     width: 100%;
@@ -132,11 +192,12 @@
 }
 .stream-preview-listen.is-playing.is-record-loaded .stream-record-disc { animation-play-state: running; }
 .stream-record-shelf-lip {
+    pointer-events: none;
     position: absolute;
     inset: 0;
     z-index: 4;
-    background: url('../images/optimized/stream/room-illustrated.webp') center / 100% 100%;
-    clip-path: polygon(71.3% 52.1%, 77.4% 52.1%, 77.4% 53.3%, 71.3% 53.3%);
+    background: var(--room-art) center / 100% 100%;
+    clip-path: var(--shelf-lip);
 }
 @keyframes stream-vinyl-spin { to { transform: rotate(360deg); } }
 .stream-preview-status {
@@ -151,6 +212,34 @@
     border: 0;
 }
 .stream-preview-listen .stream-preview-mount { opacity: 0; }
+
+/* The tall composition also keeps tablet portrait crops inside the equipment area. */
+@media (orientation: portrait) {
+    .stream-shoes { right: max(7%, calc(50% - 50vw + 16px)); top: 46.6%; width: 13%; }
+    .stream-scene { width: max(104vw, calc(104svh * 854 / 1842)); aspect-ratio: 854 / 1842; }
+    .stream-room {
+        --room-art: url('../images/optimized/stream/room-empty-portrait.webp');
+        --record-shelf-x: 82.7%;
+        --record-shelf-y: 54.1%;
+        --record-lift-x: 80%;
+        --record-lift-y: 48%;
+        --record-mid-x: 68%;
+        --record-mid-y: 45%;
+        --record-player-x: 57%;
+        --record-player-y: 50.5%;
+        --record-size: 7.8%;
+        --sleeve-size: 7%;
+        --record-plane-scale: .23;
+        --shelf-lip: polygon(78.6% 57.7%, 91% 57.7%, 91% 58.3%, 78.6% 58.3%);
+    }
+    .page-stream .stream-object-tv { inset: 48% 55% 40% 12%; }
+    .page-stream .stream-object-stereo { inset: 49% 9% 40% 53%; }
+    .page-stream .stream-object-stereo > span { bottom: 0; }
+    .stream-preview-watch { inset: 49.5% 62.4% 42.9% 18.4%; }
+    .stream-preview-swirl { background: var(--room-art) 24.05% 53.57% / 520.83% 1315.79%; }
+    .page-stream .stream-interactive[data-view="watch"] .stream-room { transform-origin: 28% 53%; transform: translate(22%, -3%) scale(3.8); }
+    .page-stream .stream-interactive[data-view="listen"] .stream-room { transform-origin: 70% 55%; transform: translate(-20%, -5%) scale(4.5); }
+}
 
 .stream-stop {
     scroll-margin-top: var(--stream-nav-height);
@@ -267,19 +356,11 @@
     position: relative;
     display: grid;
     place-items: center;
-    height: var(--stream-height);
+    height: 100svh;
     overflow: clip;
 }
-.stream-interactive .stream-stage::before {
-    content: "";
-    position: absolute;
-    inset: -30px;
-    background: url('../images/optimized/stream/room-illustrated.webp') center / cover;
-    filter: blur(12px);
-    opacity: .16;
-}
 .stream-interactive .stream-room {
-    width: min(100%, calc(var(--stream-height) * 16 / 9));
+    width: 100%;
 }
 .stream-interactive[data-view] .stream-room { opacity: .13; }
 .stream-interactive[data-view] .stream-object { visibility: hidden; }
@@ -528,7 +609,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .stream-shoes-label { transition: none; }
     .stream-record-disc { animation: none; }
+    .stream-room:has(.stream-preview-listen.is-previewing) .stream-record-sleeve { transform: translate(-30%, -8%) skewY(-8deg) scaleX(.24); }
     .stream-room, .stream-preview { transition: none; }
     .stream-interactive .stream-stop:not([hidden]) { animation: none; }
     .stream-interactive[data-view] .stream-room { transform: none; }
