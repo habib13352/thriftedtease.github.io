@@ -3,6 +3,7 @@ exclude:
   - stream-redesign-kit
   - door_animation_tests
   - docs
+  - scripts
   - images/hero.MOV
   - images/hero.mp4
   - images/World_Assets
@@ -12,5 +13,9 @@ exclude:
   - images/cameron_house
   - images/door
   - images/identity
-  
-
+  - images/Character_Assets
+  - images/painted_lady
+  - images/el_mocambo  
+  - images/rtw_photos
+  - images/the_handlebar
+  - images/the_pilot
