@@ -88,7 +88,8 @@
 .stream-shoes-label {
     position: absolute;
     right: 0;
-    bottom: 0;
+    top: calc(100% + .5rem);
+    translate: 0 0;
     width: max-content;
 }
 .stream-shoes:hover img, .stream-shoes:focus-visible img {
@@ -111,7 +112,7 @@
 }
 .stream-mirror-art { display: block; position: relative; }
 .stream-mirror img { display: block; width: 100%; height: auto; transition: filter 200ms ease; }
-.stream-mirror-label { position: absolute; left: 0; bottom: 0; width: max-content; }
+.stream-mirror-label { position: absolute; left: calc(100% + .35rem); top: 0; translate: 0 0; width: max-content; }
 .stream-mirror-art::after {
     content: '';
     position: absolute;
@@ -244,7 +245,8 @@
 
 /* The tall composition also keeps tablet portrait crops inside the equipment area. */
 @media (orientation: portrait) {
-    .stream-shoes-label { bottom: 100%; translate: 0 0; margin-bottom: .3rem; }
+    .stream-shoes-label { top: auto; bottom: calc(100% + 1.25rem); }
+    .stream-mirror-label { left: 0; top: calc(100% + .75rem); }
     .stream-mirror { left: max(5%, calc(50% - 50vw + 16px)); top: 25.2%; width: 14.4%; }
     .stream-shoes { right: max(7%, calc(50% - 50vw + 16px)); top: 46.6%; width: 13%; }
     .stream-scene { width: max(104vw, calc(104svh * 854 / 1842)); aspect-ratio: 854 / 1842; }
