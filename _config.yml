@@ -1,2 +1,16 @@
 exclude:
   - thrifted-tease-artwork/
+  - stream-redesign-kit
+  - door_animation_tests
+  - docs
+  - images/hero.MOV
+  - images/hero.mp4
+  - images/World_Assets
+  - images/Additional_Assets
+  - images/badass_beach_band
+  - images/band_pics
+  - images/cameron_house
+  - images/door
+  - images/identity
+  
+
