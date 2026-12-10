@@ -24,7 +24,7 @@
     width: 100%;
     height: 100%;
     aspect-ratio: inherit;
-    --room-art: url('../images/optimized/stream/room-empty-desktop.webp');
+    --room-art: url('../images/optimized/stream/room-clean-desktop.webp');
     --record-shelf-x: 73.2%;
     --record-shelf-y: 45.4%;
     --record-lift-x: 71%;
@@ -45,13 +45,14 @@
 .stream-object {
     display: grid;
     place-items: end center;
-    border: 1px solid transparent;
+    border: 0;
     border-radius: 2px;
     color: var(--stream-cream);
     text-decoration: none;
     min-height: 44px;
 }
-.stream-object span {
+.stream-object span, .stream-room-label {
+    color: var(--stream-cream);
     translate: 0 50%;
     padding: .25rem .65rem;
     background: var(--ink);
@@ -60,8 +61,10 @@
     font-size: clamp(.73rem, 1.4vw, .93rem);
     line-height: 1.25;
 }
-.stream-object:hover, .stream-object:focus-visible { border-color: var(--sky); }
-.stream-object:hover span, .stream-object:focus-visible span { background: var(--action-red); }
+.stream-room-link:hover .stream-room-label,
+.stream-room-link:focus-visible .stream-room-label { background: var(--action-red); }
+.page-stream main .stream-room-link:focus-visible { outline: none; }
+.stream-room-link:focus-visible .stream-room-label { outline: 2px solid var(--sky); outline-offset: 3px; }
 .stream-object .stream-sound-hint { display: none; }
 .stream-room:has(.is-audio-blocked) .stream-object-tv > span:first-child { display: none; }
 .stream-room:has(.is-audio-blocked) .stream-object .stream-sound-hint {
@@ -81,30 +84,56 @@
     min-height: 44px;
     text-decoration: none;
 }
-.stream-shoes img { display: block; width: 100%; height: auto; }
+.stream-shoes img { display: block; width: 100%; height: auto; transform-origin: center bottom; transition: filter 200ms ease; }
 .stream-shoes-label {
     position: absolute;
     right: 0;
-    bottom: 100%;
-    margin-bottom: .3rem;
-    padding: .4rem .65rem;
+    bottom: 0;
     width: max-content;
-    border: 1px solid var(--paper);
-    border-radius: 2px;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: .75rem;
-    line-height: 1.2;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 160ms ease, visibility 160ms ease;
 }
-.stream-shoes:hover .stream-shoes-label,
-.stream-shoes:focus-visible .stream-shoes-label { opacity: 1; visibility: visible; }
-.stream-shoes:hover .stream-shoes-label { background: var(--action-red); }
-.stream-interactive[data-view] .stream-shoes { visibility: hidden; }
-@media (hover: none) {
-    .stream-shoes-label { opacity: 1; visibility: visible; }
+.stream-shoes:hover img, .stream-shoes:focus-visible img {
+    animation: stream-shoes-ready 260ms ease-out both;
+    filter: drop-shadow(0 0 3px #e5d9c24d);
+}
+@keyframes stream-shoes-ready {
+    0% { transform: none; }
+    55% { transform: translateY(-2px) rotate(-2deg); }
+    100% { transform: translateY(-1px) rotate(-1deg); }
+}
+.stream-mirror {
+    position: absolute;
+    z-index: 5;
+    left: max(4%, calc(50% - 50vw + 16px));
+    top: max(6%, calc(50% - 50svh + var(--stream-nav-height) + 12px));
+    width: 9%;
+    min-width: 44px;
+    text-decoration: none;
+}
+.stream-mirror-art { display: block; position: relative; }
+.stream-mirror img { display: block; width: 100%; height: auto; transition: filter 200ms ease; }
+.stream-mirror-label { position: absolute; left: 0; bottom: 0; width: max-content; }
+.stream-mirror-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, #e5d9c24d 50%, transparent 65%) 100% 50% / 250% 100%;
+    mask: url('../images/optimized/stream/entrance-mirror.webp') center / 100% 100% no-repeat;
+    clip-path: polygon(25% 9%, 46% 15%, 70% 29%, 89% 40%, 88% 60%, 78% 74%, 50% 95%, 39% 79%, 15% 64%, 13% 49%, 27% 35%, 31% 24%);
+    opacity: 0;
+}
+.stream-mirror:hover img, .stream-mirror:focus-visible img { filter: brightness(1.06); }
+.stream-mirror:hover .stream-mirror-art::after,
+.stream-mirror:focus-visible .stream-mirror-art::after { animation: stream-mirror-shimmer 450ms ease-out; }
+@keyframes stream-mirror-shimmer {
+    0% { opacity: 0; background-position: 100% 50%; }
+    35% { opacity: 1; }
+    100% { opacity: 0; background-position: 0% 50%; }
+}
+.stream-interactive[data-view] .stream-shoes,
+.stream-interactive[data-view] .stream-mirror { visibility: hidden; }
+@media (orientation: landscape) and (max-aspect-ratio: 3/2) {
+    .stream-mirror { width: 4.2%; top: 18%; }
 }
 .stream-preview {
     z-index: 1;
@@ -215,10 +244,12 @@
 
 /* The tall composition also keeps tablet portrait crops inside the equipment area. */
 @media (orientation: portrait) {
+    .stream-shoes-label { bottom: 100%; translate: 0 0; margin-bottom: .3rem; }
+    .stream-mirror { left: max(5%, calc(50% - 50vw + 16px)); top: 25.2%; width: 14.4%; }
     .stream-shoes { right: max(7%, calc(50% - 50vw + 16px)); top: 46.6%; width: 13%; }
     .stream-scene { width: max(104vw, calc(104svh * 854 / 1842)); aspect-ratio: 854 / 1842; }
     .stream-room {
-        --room-art: url('../images/optimized/stream/room-empty-portrait.webp');
+        --room-art: url('../images/optimized/stream/room-clean-portrait.webp');
         --record-shelf-x: 82.7%;
         --record-shelf-y: 54.1%;
         --record-lift-x: 80%;
@@ -562,7 +593,7 @@
 
 @media (max-width: 600px) and (orientation: portrait) {
     .stream-interactive:not([data-view]) .stream-room-art { box-shadow: none; }
-    .stream-object span {
+    .stream-object span, .stream-room-label {
         padding: .45rem .8rem;
         font-size: .84rem;
         font-weight: 700;
@@ -609,7 +640,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .stream-shoes-label { transition: none; }
+    .stream-shoes img, .stream-mirror img { transition: none; }
+    .stream-shoes:hover img, .stream-shoes:focus-visible img { animation: none; transform: none; }
+    .stream-mirror:hover .stream-mirror-art::after,
+    .stream-mirror:focus-visible .stream-mirror-art::after { animation: none; background: #e5d9c21f; opacity: 1; }
     .stream-record-disc { animation: none; }
     .stream-room:has(.stream-preview-listen.is-previewing) .stream-record-sleeve { transform: translate(-30%, -8%) skewY(-8deg) scaleX(.24); }
     .stream-room, .stream-preview { transition: none; }

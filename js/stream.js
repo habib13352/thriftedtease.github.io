@@ -3,7 +3,7 @@
     const stage = journey.querySelector('.stream-stage');
     const navbar = document.querySelector('.navbar');
     const stops = ['watch', 'listen'].map(id => document.getElementById(id));
-    const objects = [...stage.querySelectorAll('.stream-object')];
+    const objects = [...stage.querySelectorAll('[data-stream-view]')];
     const video = journey.querySelector('.stream-video');
     const play = video.querySelector('.stream-video-play');
     const poster = play.querySelector('img');
@@ -322,8 +322,8 @@
         }
     }
 
-    objects.forEach((link, index) => {
-        const view = stops[index].id;
+    objects.forEach(link => {
+        const view = link.dataset.streamView;
         link.addEventListener('pointerenter', event => {
             if (event.pointerType === 'mouse') showPreview(view);
         });
