@@ -120,6 +120,16 @@
 
     // Skip to music is a native link to stream.html.
     addEventListener('scroll', schedule, { passive: true });
+    let routedToStream = false;
+    function routeAtScrollEnd() {
+        if (routedToStream) return;
+        const root = document.scrollingElement || document.documentElement;
+        const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+        if (!atEnd) return;
+        routedToStream = true;
+        window.location.href = 'stream.html';
+    }
+    addEventListener('scroll', routeAtScrollEnd, { passive: true });
     addEventListener('resize', () => { measureNeeded = true; schedule(); });
     addEventListener('pageshow', event => {
         measureNeeded = true;
