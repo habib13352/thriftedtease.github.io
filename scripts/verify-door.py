@@ -55,14 +55,11 @@ with sync_playwright() as p:
         page.wait_for_url('**/stream.html')
         assert page.locator('.stream-journey #performance-title').count() == 1
         page.goto(BASE + '/index.html#listen', wait_until='load')
+        page.wait_for_url('**/contact.html#listen')
+        assert page.locator('#listen .home-album-player').count() == 1
+        page.goto(BASE + '/index.html', wait_until='load')
         page.wait_for_selector('.is-animated')
-        page.wait_for_timeout(150)
-        assert abs(page.locator('#listen').bounding_box()['y'] - 80) < 3
-        page.screenshot(path=str(ARTIFACTS / f'{name}-album.png'))
-        page.reload(wait_until='load')
-        page.wait_for_selector('.is-animated')
-        page.wait_for_timeout(100)
-        assert abs(page.locator('#listen').bounding_box()['y'] - 80) < 3, f"Fragment moved after enhancement: y={page.locator('#listen').bounding_box()['y']}"
+        assert page.locator('#listen, #contact').count() == 0
         position(page, .5)
         page.emulate_media(reduced_motion='reduce')
         page.wait_for_timeout(100)
@@ -75,9 +72,12 @@ with sync_playwright() as p:
             position(page, 0)
             assert page.locator('.door-skip').bounding_box()['y'] < 390
             page.screenshot(path=str(ARTIFACTS / 'phone-landscape.png'))
+        position(page, 0)
+        page.mouse.wheel(0, 8000)
+        page.wait_for_url('**/stream.html')
         assert not errors, errors
         context.close()
-        print(f'PASS {name}: framing, resources, reverse/fast scroll, skip/focus, hash, live reduced motion, resize')
+        print(f'PASS {name}: framing, resources, reverse/fast scroll, skip/focus, legacy hash, live reduced motion, redirect, resize')
 
     for mode in ['no-js','reduced','image-failure']:
         context = browser.new_context(viewport={'width':390,'height':844}, java_script_enabled=mode!='no-js', reduced_motion='reduce' if mode=='reduced' else 'no-preference')
@@ -87,12 +87,15 @@ with sync_playwright() as p:
         page.goto(BASE, wait_until='load')
         page.wait_for_timeout(200)
         assert page.locator('.door-story').evaluate('(e) => e.offsetHeight') == 844
-        assert page.locator('#listen a').get_attribute('href') == 'stream.html'
+        assert page.locator('.door-skip').get_attribute('href') == 'stream.html'
         page.screenshot(path=str(ARTIFACTS / f'{mode}.png'))
+        if mode != 'no-js':
+            page.mouse.wheel(0, 800)
+            page.wait_for_url('**/stream.html')
         context.close()
         print(f'PASS {mode}: static scene, no dead scroll space, listening links')
 
-    for route in ['media.html','shows.html','merch.html','stream.html']:
+    for route in ['media.html','shows.html','merch.html','stream.html','contact.html']:
         context = browser.new_context(viewport={'width':390,'height':844})
         page = context.new_page()
         errors=[]
@@ -106,6 +109,9 @@ with sync_playwright() as p:
         assert not page.locator('#navMenu').is_visible()
         assert page.evaluate('document.activeElement.id') == 'hamburger'
         assert page.locator('.door-story').count() == 0
+        if route == 'contact.html':
+            assert page.locator('#listen .home-album-player').count() == 1
+            assert page.locator('#contact a[href^="mailto:"]').count() == 2
         assert not errors, errors
         context.close()
         print(f'PASS {route}: loads without JS errors, mobile navigation opens')

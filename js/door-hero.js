@@ -12,6 +12,49 @@
     const hint = story.querySelector('.door-hint');
     const wash = story.querySelector('.door-wash');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const isHome = document.body.classList.contains('page-index');
+    if (isHome && ['#listen', '#contact'].includes(location.hash)) {
+        location.replace(`contact.html${location.hash}`);
+        return;
+    }
+    let routedToStream = false;
+    let userScrollIntent = false;
+    let lastTouchY = null;
+
+    function routeAtScrollEnd() {
+        if (routedToStream || !userScrollIntent) return;
+        const destination = isHome ? story : (document.scrollingElement || document.documentElement);
+        const atEnd = destination.getBoundingClientRect().bottom <= window.innerHeight + 2;
+        if (!atEnd) return;
+        routedToStream = true;
+        window.location.href = 'stream.html';
+    }
+
+    function downwardScrollIntent() {
+        userScrollIntent = true;
+        // A static one-screen scene cannot emit a scroll event at its bottom.
+        routeAtScrollEnd();
+    }
+
+    addEventListener('scroll', routeAtScrollEnd, { passive: true });
+    addEventListener('wheel', event => {
+        if (event.deltaY > 0) downwardScrollIntent();
+    }, { passive: true });
+    addEventListener('touchstart', event => {
+        lastTouchY = event.touches[0]?.clientY ?? null;
+    }, { passive: true });
+    addEventListener('touchmove', event => {
+        const nextY = event.touches[0]?.clientY ?? null;
+        if (nextY !== null && lastTouchY !== null && nextY < lastTouchY) downwardScrollIntent();
+        lastTouchY = nextY;
+    }, { passive: true });
+    addEventListener('touchend', () => { lastTouchY = null; }, { passive: true });
+    addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (['ArrowDown', 'PageDown', 'End', ' '].includes(event.key)) downwardScrollIntent();
+    });
+    story.classList.add('has-scroll-route');
+
     const canvas = document.createElement('canvas');
     canvas.className = 'door-tunnel-canvas';
     canvas.setAttribute('aria-hidden', 'true');
@@ -120,22 +163,6 @@
 
     // Skip to music is a native link to stream.html.
     addEventListener('scroll', schedule, { passive: true });
-    let routedToStream = false;
-    let userScrollIntent = false;
-    addEventListener('wheel', () => { userScrollIntent = true; }, { passive: true });
-    addEventListener('touchmove', () => { userScrollIntent = true; }, { passive: true });
-    addEventListener('keydown', event => {
-        if (['ArrowDown', 'PageDown', 'End', ' '].includes(event.key)) userScrollIntent = true;
-    });
-    function routeAtScrollEnd() {
-        if (routedToStream || !userScrollIntent) return;
-        const root = document.scrollingElement || document.documentElement;
-        const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
-        if (!atEnd) return;
-        routedToStream = true;
-        window.location.href = 'stream.html';
-    }
-    addEventListener('scroll', routeAtScrollEnd, { passive: true });
     addEventListener('resize', () => { measureNeeded = true; schedule(); });
     addEventListener('pageshow', event => {
         measureNeeded = true;

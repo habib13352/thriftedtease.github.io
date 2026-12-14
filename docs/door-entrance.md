@@ -15,9 +15,9 @@ The desktop story is three viewport heights (one visible scene plus two of trave
 
 The foreground figure and shadow move faster than the doorway, while the landscape moves more slowly. The door remains open. The tunnel uses geometrically receding ellipses matched to the artwork's elongated proportions, drawn at viewport resolution with device pixel ratio capped at two. Its static SVG uses the same geometry. The tunnel therefore continues from the opening without crossfading to another pattern. Canvas redraws stop when progress is unchanged, including after the story.
 
-The final fifth of the journey fades to the album section's background. `#home` and `#listen` remain supported. Skip to music now navigates directly to `stream.html`, as does the album feature's listening button. The dedicated page uses verified album destinations for Spotify and Apple Music and existing band/channel links for SoundCloud and YouTube.
+The final fifth of the journey fades to the dark background before routing to `stream.html` at the end of deliberate downward scrolling. Skip to music also links directly to `stream.html`. The album feature and contact card now live on `contact.html`; old homepage `#listen` and `#contact` fragments redirect there when JavaScript is available.
 
-Reduced motion, unavailable canvas, disabled JavaScript, or scene-image decode failure leave the ordinary one-screen scene. There is no long empty scrolling region. The media and contact sections and secondary-page navigation remain in place. The new scene and album section are excluded from shared section-reveal animations.
+Reduced motion, unavailable canvas, disabled JavaScript, or scene-image decode failure leave the ordinary one-screen scene. A downward scroll attempt routes static scenes to Stream when JavaScript is available; Skip to music remains usable without JavaScript. The scene and album section are excluded from shared section-reveal animations.
 
 ## Assets and regeneration
 
