@@ -53,7 +53,7 @@ with sync_playwright() as p:
         page.keyboard.press('Enter')
         page.wait_for_timeout(100)
         page.wait_for_url('**/stream.html')
-        assert page.locator('#stream-title').count() == 1
+        assert page.locator('.stream-journey #performance-title').count() == 1
         page.goto(BASE + '/index.html#listen', wait_until='load')
         page.wait_for_selector('.is-animated')
         page.wait_for_timeout(150)

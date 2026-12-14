@@ -121,8 +121,14 @@
     // Skip to music is a native link to stream.html.
     addEventListener('scroll', schedule, { passive: true });
     let routedToStream = false;
+    let userScrollIntent = false;
+    addEventListener('wheel', () => { userScrollIntent = true; }, { passive: true });
+    addEventListener('touchmove', () => { userScrollIntent = true; }, { passive: true });
+    addEventListener('keydown', event => {
+        if (['ArrowDown', 'PageDown', 'End', ' '].includes(event.key)) userScrollIntent = true;
+    });
     function routeAtScrollEnd() {
-        if (routedToStream) return;
+        if (routedToStream || !userScrollIntent) return;
         const root = document.scrollingElement || document.documentElement;
         const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
         if (!atEnd) return;

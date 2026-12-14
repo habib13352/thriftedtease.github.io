@@ -11,11 +11,95 @@ exclude:
   - images/badass_beach_band
   - images/band_pics
   - images/cameron_house
-  - images/door
-  - images/identity
   - images/Character_Assets
   - images/painted_lady
   - images/el_mocambo  
   - images/rtw_photos
   - images/the_handlebar
   - images/the_pilot
+  # Keep source files locally; publish only assets used by the five live pages.
+  - images/door/source
+  - images/identity/source
+  - images/identity/divider-desktop.webp
+  - images/identity/divider-mobile.webp
+  - images/identity/panorama-desktop.webp
+  - images/identity/panorama-mobile.webp
+  - images/kevin.JPG
+  - images/bennett.JPG
+  - images/hamza.JPG
+  - images/spencer.JPG
+  - images/Two_Weeks_Notice_albumart
+  # Retired home and stream derivatives. Remove an entry if a live page adopts it.
+  - images/optimized/homepage/bennett-full.jpg
+  - images/optimized/homepage/bennett-thumb.jpg
+  - images/optimized/homepage/hamza-full.jpg
+  - images/optimized/homepage/hamza-thumb.jpg
+  - images/optimized/homepage/kevin-full.jpg
+  - images/optimized/homepage/kevin-thumb.jpg
+  - images/optimized/homepage/spencer-full.jpg
+  - images/optimized/homepage/spencer-thumb.jpg
+  - images/optimized/homepage/hero-desktop.mp4
+  - images/optimized/homepage/hero-home.jpg
+  - images/optimized/stream/audio-console-inset.webp
+  - images/optimized/stream/crt-02.webp
+  - images/optimized/stream/desert-lounge-walnut.webp
+  - images/optimized/stream/room-empty-desktop.webp
+  - images/optimized/stream/room-empty-portrait.webp
+  - images/optimized/stream/room-illustrated.webp
+  - images/optimized/stream/stereo-illustrated.webp
+  # Curated Media archive: retain only the card/full pairs linked by media.html.
+  - images/optimized/media/el-mocambo
+  - images/optimized/media/badass-band-beach/10-card.jpg
+  - images/optimized/media/badass-band-beach/10-full.jpg
+  - images/optimized/media/badass-band-beach/11-card.jpg
+  - images/optimized/media/badass-band-beach/11-full.jpg
+  - images/optimized/media/badass-band-beach/12-card.jpg
+  - images/optimized/media/badass-band-beach/12-full.jpg
+  - images/optimized/media/badass-band-beach/13-card.jpg
+  - images/optimized/media/badass-band-beach/13-full.jpg
+  - images/optimized/media/badass-band-beach/14-card.jpg
+  - images/optimized/media/badass-band-beach/14-full.jpg
+  - images/optimized/media/badass-band-beach/15-card.jpg
+  - images/optimized/media/badass-band-beach/15-full.jpg
+  - images/optimized/media/badass-band-beach/16-card.jpg
+  - images/optimized/media/badass-band-beach/16-full.jpg
+  - images/optimized/media/badass-band-beach/17-card.jpg
+  - images/optimized/media/badass-band-beach/17-full.jpg
+  - images/optimized/media/badass-band-beach/18-card.jpg
+  - images/optimized/media/badass-band-beach/18-full.jpg
+  - images/optimized/media/badass-band-beach/19-card.jpg
+  - images/optimized/media/badass-band-beach/19-full.jpg
+  - images/optimized/media/badass-band-beach/20-card.jpg
+  - images/optimized/media/badass-band-beach/20-full.jpg
+  - images/optimized/media/band-pics/09-card.jpg
+  - images/optimized/media/band-pics/09-full.jpg
+  - images/optimized/media/band-pics/10-card.jpg
+  - images/optimized/media/band-pics/10-full.jpg
+  - images/optimized/media/cameron-house/04-card.jpg
+  - images/optimized/media/cameron-house/04-full.jpg
+  - images/optimized/media/cameron-house/09-card.jpg
+  - images/optimized/media/cameron-house/09-full.jpg
+  - images/optimized/media/cameron-house/10-card.jpg
+  - images/optimized/media/cameron-house/10-full.jpg
+  - images/optimized/media/painted-lady/04-card.jpg
+  - images/optimized/media/painted-lady/04-full.jpg
+  - images/optimized/media/painted-lady/09-card.jpg
+  - images/optimized/media/painted-lady/09-full.jpg
+  - images/optimized/media/painted-lady/10-card.jpg
+  - images/optimized/media/painted-lady/10-full.jpg
+  - images/optimized/media/the-pilot/04-card.jpg
+  - images/optimized/media/the-pilot/04-full.jpg
+  - images/optimized/media/the-pilot/08-card.jpg
+  - images/optimized/media/the-pilot/08-full.jpg
+  - images/optimized/media/the-pilot/09-card.jpg
+  - images/optimized/media/the-pilot/09-full.jpg
+  - images/optimized/media/the-pilot/10-card.jpg
+  - images/optimized/media/the-pilot/10-full.jpg
+  - images/optimized/media/bennett-card.jpg
+  - images/optimized/media/bennett-full.jpg
+  - images/optimized/media/hamza-card.jpg
+  - images/optimized/media/hamza-full.jpg
+  - images/optimized/media/kevin-card.jpg
+  - images/optimized/media/kevin-full.jpg
+  - images/optimized/media/spencer-card.jpg
+  - images/optimized/media/spencer-full.jpg
