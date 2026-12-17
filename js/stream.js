@@ -10,7 +10,6 @@
     const watchLink = journey.querySelector('.stream-youtube-link');
     const choices = [...journey.querySelectorAll('[data-performance]')];
     const tablist = journey.querySelector('.player-tabs');
-    const receiverScreen = journey.querySelector('.stream-album-screen');
     const tabs = [...tablist.querySelectorAll('button')];
     const panels = [...journey.querySelectorAll('.focused-panel')];
     const albumURL = journey.querySelector('.stream-platform-links a').href;
@@ -43,7 +42,6 @@
 
     function resetVideo() {
         video.querySelector('iframe')?.remove();
-        video.querySelector('.stream-video-swirl')?.remove();
         play.hidden = false;
     }
 
@@ -51,12 +49,11 @@
         if (!plainClick(event)) return;
         event.preventDefault();
         const frame = youtubeFrame(true);
-        const swirl = document.createElement('span');
-        swirl.className = 'stream-video-swirl';
-        swirl.setAttribute('aria-hidden', 'true');
         play.hidden = true;
-        video.append(frame, swirl);
-        frame.focus();
+        video.append(frame);
+        // Keep Escape available until the viewer chooses to enter the iframe.
+        video.tabIndex = -1;
+        video.focus({ preventScroll: true });
     });
 
     choices.forEach(link => {
@@ -147,19 +144,13 @@
             overlay.classList.add('is-record-loaded');
             return;
         }
-        const room = overlay.closest('.stream-room');
-        const sleeve = room.querySelector('.stream-record-sleeve');
-        const style = getComputedStyle(room);
+        const cabinet = overlay.closest('.phonograph');
+        const style = getComputedStyle(cabinet);
         const anchor = name => style.getPropertyValue(`--record-${name}`).trim();
         const flight = overlay.querySelector('.stream-record-flight');
         const plane = overlay.querySelector('.stream-record-plane');
         const timing = { duration: 1400, fill: 'forwards', easing: 'ease-in-out' };
         const animations = [
-            sleeve.animate([
-                { transform: 'skewY(-8deg) scaleX(.16)', offset: 0 },
-                { transform: 'translate(-30%, -8%) skewY(-8deg) scaleX(.24)', offset: .4 },
-                { transform: 'translate(-30%, -8%) skewY(-8deg) scaleX(.24)', offset: 1 }
-            ], timing),
             flight.animate([
                 { left: anchor('shelf-x'), top: anchor('shelf-y'), opacity: 0, zIndex: 1, offset: 0 },
                 { left: anchor('shelf-x'), top: anchor('shelf-y'), opacity: 0, zIndex: 1, offset: .35 },
@@ -191,14 +182,6 @@
             session.overlay.setAttribute('aria-hidden', 'true');
             session.overlay.recordAnimations?.forEach(animation => animation.pause());
             const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220;
-            if (delay) {
-                const sleeve = session.overlay.closest('.stream-room').querySelector('.stream-record-sleeve');
-                const returning = sleeve.animate([
-                    { transform: getComputedStyle(sleeve).transform },
-                    { transform: 'skewY(-8deg) scaleX(.16)' }
-                ], { duration: delay, fill: 'forwards', easing: 'ease-out' });
-                session.overlay.recordAnimations?.push(returning);
-            }
             session.overlay.recordReset = setTimeout(() => resetRecordScene(session.overlay), delay);
         }
     }
@@ -282,7 +265,7 @@
         else {
             overlay.setAttribute('aria-hidden', 'false');
             overlay.querySelector('.stream-preview-status').textContent = 'Open stereo to listen';
-            // Clean up blocked, stalled, or failed startup attempts without hiding the sleeve.
+            // Clean up blocked, stalled, or failed startup attempts without interrupting the disc animation.
             session.startupLimit = setTimeout(() => endPreviewPlayback(session), 6000);
         }
         overlay.classList.add('is-previewing');
@@ -366,17 +349,12 @@
     function measureNav() {
         journey.style.setProperty('--stream-nav-height', `${navbar.offsetHeight}px`);
     }
-    function fitReceiverPlayer() {
-        const height = receiverScreen.clientHeight;
-        if (height) receiverScreen.style.setProperty('--receiver-scale', Math.min(1, height / 152));
-    }
     measureNav();
     addEventListener('resize', () => {
         stopPreview();
         resetRecordScene(stage.querySelector('.stream-preview-listen'));
         measureNav();
     });
-    if ('ResizeObserver' in window) new ResizeObserver(fitReceiverPlayer).observe(receiverScreen);
     journey.classList.add('stream-interactive');
     showView();
 })();

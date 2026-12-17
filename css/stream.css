@@ -6,156 +6,159 @@
     background: var(--ink);
     color: var(--stream-cream);
 }
-
-.stream-journey { padding-top: 0; }
-.stream-stage { position: relative; height: 100svh; overflow: clip; background: var(--ink); scroll-margin-top: var(--stream-nav-height); }
-.stream-scene {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    /* Overscan the entire scene to crop the artwork's printed outer border. */
-    width: max(104vw, calc(104svh * 1672 / 941));
-    aspect-ratio: 1672 / 941;
-    transform: translate(-50%, -50%);
-}
-
-.stream-room {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    aspect-ratio: inherit;
-    --room-art: url('../images/optimized/stream/room-clean-desktop.webp');
-    --record-shelf-x: 73.2%;
-    --record-shelf-y: 45.4%;
-    --record-lift-x: 71%;
-    --record-lift-y: 34%;
-    --record-mid-x: 63%;
-    --record-mid-y: 31%;
-    --record-player-x: 57.3%;
-    --record-player-y: 37.2%;
-    --record-size: 5.7%;
-    --sleeve-size: 4.2%;
-    --record-plane-scale: .2;
-    --shelf-lip: polygon(71.3% 52.1%, 77.4% 52.1%, 77.4% 53.3%, 71.3% 53.3%);
-    transition: transform 720ms cubic-bezier(.22,.7,.25,1), opacity 500ms ease;
-}
-
-.stream-room-art, .stream-room-picture { display: block; width: 100%; height: 100%; }
-.stream-object, .stream-preview { position: absolute; }
-.stream-object {
-    display: grid;
-    place-items: end center;
-    border: 0;
-    border-radius: 2px;
-    color: var(--stream-cream);
-    text-decoration: none;
-    min-height: 44px;
-}
-.stream-object span, .stream-room-label {
-    color: var(--stream-cream);
-    translate: 0 50%;
-    padding: .25rem .65rem;
-    background: var(--ink);
-    border: 1px solid var(--stream-cream);
-    border-radius: 2px;
-    font-size: clamp(.73rem, 1.4vw, .93rem);
-    line-height: 1.25;
-}
-.stream-room-link:hover .stream-room-label,
-.stream-room-link:focus-visible .stream-room-label { background: var(--action-red); }
-.page-stream main .stream-room-link:focus-visible { outline: none; }
-.stream-room-link:focus-visible .stream-room-label { outline: 2px solid var(--sky); outline-offset: 3px; }
-.stream-object .stream-sound-hint { display: none; }
-.stream-room:has(.is-audio-blocked) .stream-object-tv > span:first-child { display: none; }
-.stream-room:has(.is-audio-blocked) .stream-object .stream-sound-hint {
-    display: block;
-    text-align: center;
-}
-.stream-object-tv { inset: 38% 57% 26% 14.5%; }
-.stream-object-stereo { inset: 35% 23% 42% 55%; }
-.stream-object-stereo > span { position: absolute; bottom: 21.74%; }
-.stream-mirror {
-    position: absolute;
-    z-index: 5;
-    left: max(4%, calc(50% - 50vw + 16px));
-    top: max(6%, calc(50% - 50svh + var(--stream-nav-height) + 12px));
-    width: 9%;
-    min-width: 44px;
-    text-decoration: none;
-}
-.stream-mirror-art { display: block; position: relative; }
-.stream-mirror img { display: block; width: 100%; height: auto; transition: filter 200ms ease; }
-.stream-mirror-label { position: absolute; left: calc(100% + .35rem); top: 0; translate: 0 0; width: max-content; }
-.stream-mirror-art::after {
+.stream-journey { padding: 0; }
+.stream-stage { height: 100svh; padding-top: var(--stream-nav-height); }
+.stream-scene::after {
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(115deg, transparent 35%, #e5d9c24d 50%, transparent 65%) 100% 50% / 250% 100%;
-    mask: url('../images/optimized/stream/entrance-mirror.webp') center / 100% 100% no-repeat;
-    clip-path: polygon(25% 9%, 46% 15%, 70% 29%, 89% 40%, 88% 60%, 78% 74%, 50% 95%, 39% 79%, 15% 64%, 13% 49%, 27% 35%, 31% 24%);
-    opacity: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.56' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0H160V160H0Z'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    opacity: .55;
 }
-.stream-mirror:hover img, .stream-mirror:focus-visible img { filter: brightness(1.06); }
-.stream-mirror:hover .stream-mirror-art::after,
-.stream-mirror:focus-visible .stream-mirror-art::after { animation: stream-mirror-shimmer 450ms ease-out; }
-@keyframes stream-mirror-shimmer {
-    0% { opacity: 0; background-position: 100% 50%; }
-    35% { opacity: 1; }
-    100% { opacity: 0; background-position: 0% 50%; }
+.stream-scene {
+    position: relative;
+    height: 100%;
+    overflow: clip;
+    isolation: isolate;
+    container-type: size;
+    background: center / cover url('../images/door/landscape-desktop.webp');
+    transition: opacity .4s;
 }
-.stream-interactive[data-view] .stream-mirror { visibility: hidden; }
-@media (orientation: landscape) and (max-aspect-ratio: 3/2) {
-    .stream-mirror { width: 4.2%; top: 18%; }
+.stream-room {
+    position: absolute;
+    width: min(100cqw, 190cqh);
+    aspect-ratio: 1.9;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    container-type: inline-size;
+    transition: transform .6s ease;
 }
-.stream-preview {
-    z-index: 1;
+.stream-room > *, .stream-room-label, .stream-object, .glass, .tonearm,
+.stream-record-sleeve, .stream-preview, .reflection { position: absolute; }
+.stream-floor {
+    position: absolute;
+    inset: auto 8% 4% 8%;
+    height: 28%;
+    perspective: 52cqw;
+    clip-path: polygon(20% 0,80% 0,100% 100%,0 100%);
+    opacity: .96;
+}
+.stream-floor::before {
+    content: '';
+    position: absolute;
+    inset: 0 -40% auto;
+    height: 500%;
+    background: repeating-conic-gradient(#f4dfb9 0 25%,#211912 25% 50%) center top / 10cqw 10cqw;
+    transform: rotateX(70deg);
+    transform-origin: 50% 0;
+}
+.portal { width: 22%; left: 39%; bottom: 33%; aspect-ratio: 800/1190; }
+.portal::before {
+    content: '';
+    position: absolute;
+    inset: 3% 35% 14.8% 6%;
+    background: center / 100% 100% url('../images/door/tunnel.svg');
+}
+.portal img { position: relative; width: 100%; }
+.traveller {
+    width: 7%;
+    left: 46%;
+    bottom: 14%;
+    aspect-ratio: 258/756;
+    background: center / contain url('../images/door/figure.webp');
+}
+.portal::after, .traveller::before, .television::before, .phonograph::before {
+    content: '';
+    position: absolute;
+    background: #27170e99;
+    transform: skewX(-70deg);
+    height: 7%;
+    width: 86%;
+    bottom: 1%;
+    left: 14%;
+    z-index: -1;
+    clip-path: polygon(0 98%,23% 0,100% 3%,97% 100%);
+}
+.portal::after { width: 66%; left: 44%; height: 14%; }
+.television::before, .phonograph::before { left: 21%; transform: skewX(-66deg); }
+.traveller::before { width: 76%; bottom: 0; left: 59%; height: 10%; }
+.pendant {
+    width: 13%;
+    right: 17%;
+    bottom: 72%;
+    aspect-ratio: 1.86;
+    border-radius: 50% 50% 50% 50% / 95% 95% 8% 8%;
+    background: radial-gradient(ellipse 6% 13% at 23% 38%,#fff6d5ae,transparent),
+        radial-gradient(ellipse at 38% 72%,#f87d22,#c13c0b 49%,#833016 66%,#441c0c 79%);
+    box-shadow: inset .15cqw .1cqw .15cqw #ffdb9077;
+}
+.pendant::before, .pendant::after { content: ''; position: absolute; }
+.pendant::before {
+    bottom: 100%;
+    left: 49%;
+    width: 2%;
+    height: 100vh;
+    background: #23180d;
+    box-shadow: 0 .48cqw 0 .035cqw #3b2915;
+}
+.pendant::after {
+    inset: 90% 0 -15%;
+    background: radial-gradient(circle at 50% 0%,#fffde7 0 12%,#ffcd76 17%,transparent 18%),
+        radial-gradient(ellipse 50% 35% at 50% 35%,#ffad49,#a8531b 96%,transparent 100%);
+}
+.television { width: 30%; left: 6%; bottom: 10%; aspect-ratio: 620/540; }
+.phonograph { width: 34%; right: 6%; bottom: 12%; aspect-ratio: 760/560; }
+.cabinet, .tonearm { position: absolute; inset: 0; width: 100%; height: 100%; }
+.glass {
+    inset: 13.15% 25.97% 29.63% 7.42%;
+    border-radius: 15% / 19%;
+    background: #221810 center / cover url('../images/optimized/media/painted-lady/01-card.jpg');
     overflow: hidden;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 220ms ease;
 }
-.stream-preview.is-previewing { opacity: 1; }
-.stream-preview-watch {
-    inset: 42.6% 64.4% 31% 18.1%;
-    border-radius: 13% / 17%;
-    background: #221710;
-}
-.stream-preview-mount, .stream-preview-mount iframe, .stream-preview-swirl {
+.glass::after {
+    content: '';
     position: absolute;
     inset: 0;
+    box-shadow: inset 0 0 1.3cqw .4cqw #0e0907cf;
+    border-radius: inherit;
+    background: linear-gradient(130deg,#fff5,transparent 38%), repeating-linear-gradient(transparent 0 2px,#13080055 2px 3px);
+}
+.stream-preview { isolation: isolate; inset: 0; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.stream-preview.is-previewing { opacity: 1; }
+.stream-preview-mount, .stream-preview-mount iframe {
     width: 100%;
     height: 100%;
     border: 0;
 }
 .stream-preview-mount { background: var(--stream-poster) center / cover; }
-.stream-preview-swirl {
-    background: var(--room-art) 21.94% 57.88% / 571.43% 378.79%;
-    opacity: .34;
-}
-.stream-preview-listen {
-    inset: 0;
-    overflow: visible;
-}
+.stream-preview-listen .stream-preview-mount { position: absolute; opacity: 0; }
 .stream-record-sleeve {
-    pointer-events: none;
-    position: absolute;
-    left: var(--record-shelf-x);
-    top: var(--record-shelf-y);
-    width: var(--sleeve-size);
-    aspect-ratio: 1;
-    box-sizing: border-box;
-    padding: 1px;
-    border: 1px solid #cbb795;
-    background: #e5d9c2;
-    box-shadow: 2px 3px 3px #15131166;
-    transform: skewY(-8deg) scaleX(.16);
-    transform-origin: left bottom;
-    z-index: 2;
+    width: 33%;
+    right: -7%;
+    bottom: 1%;
+    box-shadow: -.6cqw .35cqw .45cqw #24140988;
+    transform: rotate(7deg);
+    transition: transform .36s;
 }
-.stream-record-slot { position: absolute; pointer-events: none; left: var(--record-shelf-x); top: var(--record-shelf-y); width: calc(var(--sleeve-size) * .16); aspect-ratio: .16; background: #171412; transform: skewY(-8deg); transform-origin: left bottom; z-index: 1; }
-.stream-preview-cover { display: block; width: 100%; height: auto; }
-.stream-record-spine { position: absolute; inset: 0 auto 0 0; width: 28%; writing-mode: vertical-rl; overflow: hidden; background: #ac351e; color: #e5d9c2; font: 700 clamp(4px, .5vw, 8px)/1.3 Georgia, serif; }
+.phonograph:has(.is-previewing) .stream-record-sleeve { transform: rotate(3deg) translateY(-4%); }
+.tonearm { transform-origin: 74.6% 6.25%; transition: transform .42s ease; }
+.is-record-loaded + .tonearm { transform: rotate(41deg) scaleY(1.2); }
+/* Disc coordinates are relative to the cabinet's 760 x 560 drawing. */
+.phonograph {
+    --record-size: 47.8%;
+    --record-shelf-x: 66%;
+    --record-shelf-y: 49%;
+    --record-lift-x: 69%;
+    --record-lift-y: -12%;
+    --record-mid-x: 39%;
+    --record-mid-y: -35%;
+    --record-player-x: 21.45%;
+    --record-player-y: -17.1%;
+    --record-plane-scale: .277;
+}
 .stream-record-flight {
     position: absolute;
     left: var(--record-player-x);
@@ -193,14 +196,6 @@
     border-radius: 1px;
 }
 .stream-preview-listen.is-playing.is-record-loaded .stream-record-disc { animation-play-state: running; }
-.stream-record-shelf-lip {
-    pointer-events: none;
-    position: absolute;
-    inset: 0;
-    z-index: 4;
-    background: var(--room-art) center / 100% 100%;
-    clip-path: var(--shelf-lip);
-}
 @keyframes stream-vinyl-spin { to { transform: rotate(360deg); } }
 .stream-preview-status {
     position: absolute;
@@ -211,39 +206,75 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-    border: 0;
 }
-.stream-preview-listen .stream-preview-mount { opacity: 0; }
-
-/* The tall composition also keeps tablet portrait crops inside the equipment area. */
-@media (orientation: portrait) {
-    .stream-mirror-label { left: 0; top: calc(100% + .75rem); }
-    .stream-mirror { left: max(5%, calc(50% - 50vw + 16px)); top: 25.2%; width: 14.4%; }
-    .stream-scene { width: max(104vw, calc(104svh * 854 / 1842)); aspect-ratio: 854 / 1842; }
-    .stream-room {
-        --room-art: url('../images/optimized/stream/room-clean-portrait.webp');
-        --record-shelf-x: 82.7%;
-        --record-shelf-y: 54.1%;
-        --record-lift-x: 80%;
-        --record-lift-y: 48%;
-        --record-mid-x: 68%;
-        --record-mid-y: 45%;
-        --record-player-x: 57%;
-        --record-player-y: 50.5%;
-        --record-size: 7.8%;
-        --sleeve-size: 7%;
-        --record-plane-scale: .23;
-        --shelf-lip: polygon(78.6% 57.7%, 91% 57.7%, 91% 58.3%, 78.6% 58.3%);
-    }
-    .page-stream .stream-object-tv { inset: 48% 55% 40% 12%; }
-    .page-stream .stream-object-stereo { inset: 49% 9% 40% 53%; }
-    .page-stream .stream-object-stereo > span { bottom: 0; }
-    .stream-preview-watch { inset: 49.5% 62.4% 42.9% 18.4%; }
-    .stream-preview-swirl { background: var(--room-art) 24.05% 53.57% / 520.83% 1315.79%; }
-    .page-stream .stream-interactive[data-view="watch"] .stream-room { transform-origin: 28% 53%; transform: translate(22%, -3%) scale(3.8); }
-    .page-stream .stream-interactive[data-view="listen"] .stream-room { transform-origin: 70% 55%; transform: translate(-20%, -5%) scale(4.5); }
+.stream-object { inset: 0; }
+.stream-mirror { left: 15%; top: 3%; width: 10%; aspect-ratio: .65; }
+.reflection { inset: 0; clip-path: url(#liquid); background: linear-gradient(115deg,#b06720,#ffe8af 39%,#824c22 70%,#ffdb87); }
+.reflection::before {
+    content: '';
+    position: absolute;
+    inset: 4% 5%;
+    clip-path: inherit;
+    background: linear-gradient(120deg,transparent 24%,#fff7 27%,transparent 34%),
+        url('../images/door/landscape-desktop.webp') 32% center / cover;
 }
-
+.stream-room-label {
+    left: 30%;
+    width: 40%;
+    bottom: -9%;
+    height: 19%;
+    padding: 1.5%;
+    display: grid;
+    place-items: center;
+    background: #f8e9c8 url('../images/identity/paper.webp');
+    transform: rotate(-5deg);
+    transition: transform .2s;
+    clip-path: polygon(1% 2%,99% 0,98% 12%,100% 48%,98% 79%,100% 96%,0 100%,1% 80%,0 75%,2% 38%,0 25%);
+}
+.stream-room-label img { position: absolute; width: 80%; height: 80%; }
+.stream-object-stereo .stream-room-label { left: 24%; transform: rotate(4deg); height: 20%; width: 36%; bottom: -10%; }
+.stream-mirror .stream-room-label { width: 91%; height: 24%; left: 14%; bottom: -1%; transform: rotate(6deg); }
+.stream-room a:is(:hover,:focus-visible) .stream-room-label { transform: scale(1.07); background: #ffda87; }
+.stream-sound-hint { display: none; }
+.television:has(.is-audio-blocked) .stream-sound-hint {
+    position: absolute;
+    display: block;
+    bottom: 33%;
+    left: 10%;
+    max-width: 60%;
+    padding: 3px 5px;
+    text-align: center;
+    font-size: clamp(11px,1vw,16px);
+    background: #18120bee;
+    color: white;
+}
+@container (max-aspect-ratio: 13/10) {
+    .stream-room { width: 100cqw; height: min(100cqh,113cqw); aspect-ratio: auto; }
+    .traveller { bottom: 22%; width: 8%; }
+    .portal { bottom: 43%; width: 28%; left: 36%; }
+    .stream-mirror { width: 13%; top: 8%; left: 9%; }
+    .pendant { width: 17%; bottom: 71%; right: 9%; }
+    .television { left: 3%; bottom: 13%; width: 38%; }
+    .phonograph { right: 5%; bottom: 14%; width: 39%; }
+    .stream-floor { width: 110%; left: -5%; height: 25%; perspective: 74cqw; }
+    .stream-floor::before { transform: rotateX(55deg); }
+}
+@media (max-aspect-ratio: 3/4) {
+    .stream-scene { background-size: auto 146%; background-position: 43% 100%; }
+}
+@container (max-aspect-ratio: 4/5) {
+    .stream-room { width: min(100cqw,68cqh); height: min(100cqh,215cqw); }
+    .portal { width: 40%; left: 32%; bottom: 58%; }
+    .traveller { width: 13%; left: 56%; bottom: 46%; }
+    .stream-mirror { width: 20%; left: 6%; top: 9%; }
+    .stream-mirror .stream-room-label { width: 116%; height: 29%; left: -6%; }
+    .pendant { width: 22%; bottom: 80%; right: 3%; }
+    .television { width: 51%; left: 3%; bottom: 31%; }
+    .phonograph { width: 55%; right: 6%; bottom: 8%; }
+    .stream-floor { width: 148%; height: 36%; left: -24%; bottom: 0; clip-path: polygon(23% 0,77% 0,100% 94%,0 94%); }
+    .stream-floor::before { background-size: 19cqw 19cqw; transform: rotateX(50deg); }
+    .stream-object .stream-room-label { left: 19%; width: 49%; height: 23%; bottom: -13%; }
+}
 .stream-stop {
     scroll-margin-top: var(--stream-nav-height);
     padding: 20px 12px;
@@ -355,20 +386,6 @@
     overflow: clip;
 }
 .page-stream:has(.stream-interactive) > .footer { display: none; }
-.stream-interactive .stream-stage {
-    position: relative;
-    display: grid;
-    place-items: center;
-    height: 100svh;
-    overflow: clip;
-}
-.stream-interactive .stream-room {
-    width: 100%;
-}
-.stream-interactive[data-view] .stream-room { opacity: .13; }
-.stream-interactive[data-view] .stream-object { visibility: hidden; }
-.stream-interactive[data-view="watch"] .stream-room { transform-origin: 27% 56%; transform: translate(23%, -6%) scale(3.8); }
-.stream-interactive[data-view="listen"] .stream-room { transform-origin: 66% 43%; transform: translate(-16%, 7%) scale(4.5); }
 .stream-interactive .stream-beats {
     position: absolute;
     inset: var(--stream-nav-height) 0 0;
@@ -389,269 +406,105 @@
 }
 .stream-interactive .stream-stop { padding-block: 10px; }
 .stream-interactive .stream-panel { padding: 8px 12px; }
-.stream-interactive .stream-device { overflow: hidden; }
-.stream-interactive .stream-device-art { display: block; position: absolute; max-width: none; }
+.stream-interactive[data-view] .stream-scene { opacity: .085; }
+.stream-interactive[data-view] .stream-room { transform: scale(2); }
+.stream-interactive[data-view="watch"] .stream-room { transform-origin: 20% 65%; }
+.stream-interactive[data-view="listen"] .stream-room { transform-origin: 78% 65%; }
+.stream-interactive .stream-device-art { display: block; width: 100%; }
 .stream-interactive .stream-device-tv {
-    width: min(100%, 680px, max(280px, calc((var(--stream-height) - 184px) * 1.42)));
-    aspect-ratio: 1.42;
+    width: min(100%, 770px, max(280px, calc((var(--stream-height) - 190px) * 1.54)));
+    aspect-ratio: 620 / 402;
 }
-.stream-device-tv .stream-device-art { inset: -67.4% auto auto -14.63%; width: 121.95%; height: 217.4%; }
 .stream-interactive .stream-video {
     position: absolute;
-    inset: 8% 26% 17% 9.8%;
+    inset: 9.7% 25.97% 13.18% 7.42%;
     aspect-ratio: auto;
-    border-radius: 12% / 14%;
+    border-radius: 14% / 18%;
     overflow: hidden;
-    background: #19110e url('../images/optimized/stream/tv-illustrated.webp') 39% 52% / 200% 286%;
+    background: #19110e center/cover url('../images/optimized/media/painted-lady/01-card.jpg');
 }
-.stream-video-swirl {
-    position: absolute;
-    inset: 0;
-    background: url('../images/optimized/stream/tv-illustrated.webp') 39% 52% / 200% 286%;
-    opacity: .28;
-    mask-image: linear-gradient(#000 60%, transparent 90%);
-    pointer-events: none;
-}
-.stream-interactive .stream-video::after,
-.stream-interactive .stream-album-screen::after {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    inset: 0;
-    border-radius: inherit;
-    border: 1px solid #15131166;
-    pointer-events: none;
-}
+.record-label { fill: #d04822; }
+.stream-device-stereo:has(#platform-tab-0[aria-selected="true"]) .record-label { fill: #569865; }
+.stream-video:has(iframe) { border-radius: 2%; }
 .stream-interactive .stream-device-stereo {
-    width: min(100%, 755px, max(300px, calc((var(--stream-height) - 132px) * 1.41)));
-    aspect-ratio: 850 / 603;
+    width: min(100%, 760px, max(270px, calc((var(--stream-height) - 154px) * 1.68)));
 }
-.stream-device-stereo .stream-device-art {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-}
-.stream-interactive .stream-device-stereo .player-tabs:not([hidden]) {
+.stream-device-stereo .player-tabs:not([hidden]) {
     position: absolute;
-    z-index: 3;
-    left: 25%;
-    top: 34%;
-    transform: translateY(-50%);
-    justify-content: start;
-    gap: 4px;
+    top: 45%;
+    left: 27%;
+    width: 46%;
+    gap: .35rem;
 }
-.stream-interactive .stream-device-stereo .player-tabs button {
-    min-height: 44px;
-    padding-inline: clamp(.45rem, 1.25vw, .8rem);
-    border: 1px solid #725337;
-    border-radius: 4px;
-    color: var(--paper);
-    background: var(--ink);
-    box-shadow: none;
-    font-size: clamp(.69rem, 1.45vw, .85rem);
+.stream-device-stereo .player-tabs button {
+    border: 1px solid #aa885a;
+    background: #211914;
+    padding: .35rem .8rem;
+    font-size: .86rem;
 }
-.stream-interactive .stream-device-stereo .player-tabs button[aria-selected="true"] {
-    color: var(--paper-light);
-    border-color: var(--paper);
-    background: var(--action-red);
-}
+.stream-device-stereo .player-tabs button[aria-selected="true"] { background: var(--action-red); border-color: var(--paper); }
 .stream-interactive .stream-album-screen {
     position: absolute;
-    inset: 51.5% 31.15% 22.55% 9.5%;
-    border-radius: 2.2% / 6.5%;
-    background: #100a07 url('../images/door/album.webp') left center / auto 100% no-repeat;
+    inset: 59% 17% 4%;
+    border: 4px solid #352112;
+    box-shadow: 0 0 0 2px #cdac76;
+    background: #140f0c url('../images/door/album.webp') left center/auto 100% no-repeat;
     overflow: hidden;
 }
-.stream-interactive .stream-album-screen iframe {
-    width: calc(100% / var(--receiver-scale, 1));
-    height: max(100%, 152px);
-    transform: scale(var(--receiver-scale, 1));
-    transform-origin: top left;
-}
+.stream-interactive .stream-album-screen iframe { height: 100%; }
 .stream-interactive .stream-album-screen .focused-panel,
 .stream-interactive .stream-album-screen .player-mount { height: 100%; }
-.stream-platform-links { font-size: .85rem; }
-
+.stream-platform-links { margin-top: 8px; font-size: .85rem; }
+@media (max-width: 780px), (max-height: 685px) {
+    .stream-interactive .stream-device-stereo { width: min(100%,520px); }
+    .stream-interactive .stream-device-stereo .stream-device-art { clip-path: inset(0 0 59%); margin-bottom: -35%; }
+    .stream-device-stereo .player-tabs:not([hidden]) {
+        position: relative;
+        inset: auto;
+        background: #1c1411;
+        width: 100%;
+        padding: 5px;
+    }
+    .stream-device-stereo .player-tabs button { flex: 1; }
+    .stream-interactive .stream-album-screen { position: relative; inset: auto; height: 162px; }
+}
 @media (max-width: 600px) {
-    .stream-object-tv { inset: 37% 56% 25% 12%; }
-    .stream-object-stereo { inset: 30% 22% 42% 54%; }
-    .stream-object-stereo > span { bottom: 14.29%; }
-    .stream-interactive .stream-device-tv { width: min(100%, 470px); aspect-ratio: 1.28; }
-    .stream-device-tv .stream-device-art { width: 144%; left: -23%; }
-    .stream-interactive .stream-video { inset-inline: 5% 21%; }
-    .stream-interactive .stream-device-stereo { aspect-ratio: 1.02; }
-    .stream-interactive .stream-device-stereo .stream-device-art { left: -4%; width: 122%; }
-    .stream-interactive .stream-album-screen { inset-inline: 7.6% 20%; }
-    .stream-interactive .stream-device-stereo .player-tabs:not([hidden]) { left: 22%; }
+    .stream-interactive .stream-panel { padding: 4px 0; }
+    .stream-panel h1, .stream-panel h2 { font-size: clamp(1.32rem,6vw,1.85rem); }
+    .stream-interactive .stream-performances { grid-template-columns: 1fr; }
+    .stream-platform-links a { display: inline-flex; align-items: center; min-height: 44px; }
+    .stream-play-icon { width: 38px; }
 }
 @media (max-height: 490px) and (orientation: landscape) {
-    .stream-interactive .stream-panel { padding: 0 8px; }
     .stream-interactive .stream-performance-inner {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(140px, 24%);
+        grid-template-columns: minmax(0, 1fr) minmax(138px, 28%);
         align-items: center;
-        gap: .35rem .8rem;
+        gap: .35rem .7rem;
     }
-    .stream-interactive .stream-performance-inner .stream-panel-header { grid-column: 1 / -1; margin: 0; }
+    .stream-interactive .stream-panel { padding: 0; }
+    .stream-performance-inner .stream-panel-header { grid-column: 1 / -1; margin: 0; }
     .stream-interactive .stream-device-tv {
         grid-row: span 2;
-        width: min(100%, calc((var(--stream-height) - 75px) * 1.42));
+        width: min(100%, calc((var(--stream-height) - 78px) * 1.54));
     }
-    .stream-interactive .stream-performances { grid-template-columns: 1fr; }
-    .stream-interactive .stream-device-stereo { width: min(100%, calc((var(--stream-height) - 112px) * 1.41)); }
-    .stream-interactive .stream-device-stereo .player-tabs button {
-        padding-inline: .27rem;
-        font-size: .65rem;
-    }
-}
-
-@media (max-width: 600px) and (orientation: portrait),
-    (max-width: 950px) and (max-height: 490px) and (orientation: landscape) and (pointer: coarse) {
-    .stream-interactive .stream-panel { padding-inline: 4px; }
-    .stream-panel h1, .stream-panel h2 { font-size: clamp(1.45rem, 6vw, 1.85rem); }
-    .stream-return {
-        padding-inline: .7rem;
-        border: 1px solid #93684a;
-        border-radius: 6px;
-        background: var(--ink);
-        text-decoration: none;
-    }
+    .stream-performances { grid-template-columns: 1fr; }
+    .stream-interactive .stream-device-stereo .stream-device-art { display: none; }
     .stream-interactive .stream-device-stereo {
+        width: min(100%,620px);
         display: grid;
-        width: min(100%, 440px);
-        aspect-ratio: auto;
-        overflow: visible;
+        grid-template-columns: 25% 75%;
     }
-    .stream-interactive .stream-device-stereo .stream-device-art {
-        inset: 0 auto auto 0;
-        width: 100%;
-        height: auto;
-        clip-path: inset(0 0 55% 0);
-    }
-    .stream-interactive .stream-device-stereo .player-tabs:not([hidden]) {
-        position: relative;
-        inset: auto;
-        transform: none;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 5px;
-        padding: 7px;
-        border: 1px solid #8b613b;
-        border-radius: 6px 6px 0 0;
-        background: var(--ink);
-    }
-    .stream-interactive .stream-device-stereo .player-tabs button { font-size: .86rem; }
-    .stream-interactive .stream-album-screen {
-        position: relative;
-        inset: auto;
-        min-height: 152px;
-        border: 3px solid #a77a49;
-        border-radius: 0 0 7px 7px;
-        box-shadow: none;
-    }
-    .stream-interactive .stream-album-screen iframe {
-        width: 100%;
-        height: 152px;
-        transform: none;
-    }
-    .stream-platform-links { margin-top: 8px; }
-    .stream-platform-links a {
-        display: inline-flex;
-        min-height: 44px;
-        align-items: center;
-        padding-inline: .4rem;
-    }
+    .stream-device-stereo .player-tabs:not([hidden]) { flex-direction: column; }
+    .stream-panel-header { margin: 0; }
 }
-
-@media (max-width: 600px) and (orientation: portrait) {
-    .stream-interactive:not([data-view]) .stream-room-art { box-shadow: none; }
-    .stream-object span, .stream-room-label {
-        padding: .45rem .8rem;
-        font-size: .84rem;
-        font-weight: 700;
-        background: var(--ink);
-    }
-    .stream-interactive .stream-device-tv { aspect-ratio: 1.65; }
-    .stream-interactive .stream-performances {
-        grid-template-columns: 1fr;
-        gap: 4px;
-    }
-    .stream-interactive .stream-performances a {
-        justify-items: start;
-        padding-inline: .75rem;
-        border-radius: 4px;
-        background: var(--ink);
-        font-size: .87rem;
-        text-align: left;
-    }
-    .stream-interactive .stream-performances a[aria-current="true"] {
-        border-color: #d29a63;
-        background: var(--action-red);
-    }
-    .stream-interactive .stream-device-stereo::before {
-        content: "";
-        aspect-ratio: 3.26;
-    }
+@media (max-width: 355px) {
+    .page-stream .navbar .logo { font-size: 1.1rem; }
+    .stream-panel h1, .stream-panel h2 { font-size: 1.16rem; }
+    .stream-platform-links { margin-top: 0; }
 }
-
-@media (max-width: 950px) and (max-height: 490px) and (orientation: landscape) and (pointer: coarse) {
-    .stream-interactive .stream-listen-inner #album-players {
-        display: grid;
-        place-items: center;
-    }
-    .stream-interactive .stream-device-stereo {
-        width: min(100%, 620px);
-        min-height: 158px;
-        grid-template-columns: minmax(125px, 30%) minmax(0, 1fr);
-        gap: 8px;
-        align-items: end;
-    }
-    .stream-interactive .stream-device-stereo .stream-device-art { width: 30%; }
-    .stream-interactive .stream-device-stereo .player-tabs:not([hidden]) { grid-template-columns: 1fr; }
-    .stream-interactive .stream-album-screen { border-radius: 7px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .stream-mirror img { transition: none; }
-    .stream-mirror:hover .stream-mirror-art::after,
-    .stream-mirror:focus-visible .stream-mirror-art::after { animation: none; background: #e5d9c21f; opacity: 1; }
-    .stream-record-disc { animation: none; }
-    .stream-room:has(.stream-preview-listen.is-previewing) .stream-record-sleeve { transform: translate(-30%, -8%) skewY(-8deg) scaleX(.24); }
-    .stream-room, .stream-preview { transition: none; }
-    .stream-interactive .stream-stop:not([hidden]) { animation: none; }
+    .stream-scene, .stream-room, .stream-preview, .tonearm, .stream-record-sleeve, .stream-room-label { transition: none; }
+    .stream-record-disc, .stream-interactive .stream-stop:not([hidden]) { animation: none; }
     .stream-interactive[data-view] .stream-room { transform: none; }
-}
-
-/* Only the glass receives the platform tint; the printed cabinet stays warm. */
-.stream-device-stereo .stream-tube-color {
-    mask: url('../images/optimized/stream/tube-glass-mask.svg') center / 100% 100% no-repeat;
-    filter: hue-rotate(110deg) saturate(.85) brightness(.95);
-}
-.stream-device-stereo:has(#platform-tab-1[aria-selected="true"]) .stream-tube-color {
-    filter: hue-rotate(-48deg) saturate(.9) brightness(.95);
-}
-@media (max-width: 600px) and (orientation: portrait) {
-    .stream-interactive .stream-device-stereo .stream-device-art {
-        transform: translateX(12.2%);
-    }
-}
-.stream-interactive .stream-device-stereo .player-tabs:not([hidden]) {
-    left: 9.5%;
-    width: 59.35%;
-    top: 45.5%;
-    justify-content: center;
-}
-@media (max-width: 600px) {
-    .stream-interactive .stream-device-stereo .player-tabs:not([hidden]) {
-        left: 7.6%;
-        width: 72.4%;
-    }
-}
-@media (max-width: 600px) and (orientation: portrait),
-    (max-width: 950px) and (max-height: 490px) and (orientation: landscape) and (pointer: coarse) {
-    .stream-interactive .stream-device-stereo .player-tabs:not([hidden]) {
-        left: auto;
-        top: auto;
-        width: auto;
-    }
 }

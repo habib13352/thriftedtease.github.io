@@ -12,14 +12,10 @@
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <!-- Font Awesome 6.4.0 CDN - Provides all social media and UI icons automatically -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Main stylesheet - contains all colors, layouts, animations, and responsive breakpoints -->
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/identity.css">
     <link rel="stylesheet" href="css/stream.css">
-    <link rel="preload" as="image" href="images/optimized/stream/room-clean-desktop.webp" media="(orientation: landscape)">
-    <link rel="preload" as="image" href="images/optimized/stream/room-clean-portrait.webp" media="(orientation: portrait)">
 </head>
 <body class="page-stream">
 <nav class="navbar">
@@ -42,40 +38,185 @@
             </ul>
         </div>
     </nav>
+    <!-- Both the room and the players use these same physical parts.
+         Veneer: polyhaven.com/a/natural_walnut_veneer (CC0). -->
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+      <defs>
+        <pattern id="walnut" width="820" height="820" patternUnits="userSpaceOnUse">
+          <image width="820" height="820" href="images/optimized/stream/walnut.webp"/>
+          <rect width="820" height="820" fill="#e38344" style="mix-blend-mode:multiply"/>
+        </pattern>
+        <linearGradient id="finish" x2=".15" y2="1">
+          <stop stop-color="#f7c488" stop-opacity=".42"/><stop offset=".26" stop-color="#57210b" stop-opacity=".08"/>
+          <stop offset=".96" stop-color="#321905" stop-opacity=".34"/><stop offset="1" stop-color="#271005" stop-opacity=".75"/>
+        </linearGradient>
+        <linearGradient id="brass">
+          <stop stop-color="#66452a"/><stop offset=".12" stop-color="#e6c992"/><stop offset=".25" stop-color="#fff6d6"/>
+          <stop offset=".5" stop-color="#b38956"/><stop offset=".8" stop-color="#f4dbac"/><stop offset="1" stop-color="#825532"/>
+        </linearGradient>
+        <linearGradient id="steel">
+          <stop stop-color="#4a4540"/><stop offset=".09" stop-color="#ded8c6"/><stop offset=".24" stop-color="#fffce8"/>
+          <stop offset=".44" stop-color="#9a9082"/><stop offset=".59" stop-color="#d9d1bc"/><stop offset=".93" stop-color="#a49a89"/><stop offset="1" stop-color="#48392c"/>
+        </linearGradient>
+        <linearGradient id="enamel" x1=".3" y1="0" x2=".7" y2="1">
+          <stop stop-color="#32302c"/><stop offset=".38" stop-color="#10100e"/><stop offset="1" stop-color="#322c26"/>
+        </linearGradient>
+        <linearGradient id="leg-wood" x1="0" x2="1" y1="0" y2=".1">
+          <stop stop-color="#331e16"/><stop offset=".25" stop-color="#7b3920"/><stop offset=".43" stop-color="#a35a32"/><stop offset=".73" stop-color="#683116"/><stop offset="1" stop-color="#331910"/>
+        </linearGradient>
+        <pattern id="weave" patternUnits="userSpaceOnUse" width="7" height="6">
+          <rect width="7" height="6" fill="#3d291b"/>
+          <path d="M1 0V6 M5 0V6" stroke="#ae8250" stroke-width="2"/>
+          <path d="M0 1H7M0 4H7" stroke="#e3c894" stroke-width="1.2"/>
+          <path d="M2 0v3M6 3v3" stroke="#26160b" stroke-width="2"/>
+        </pattern>
+        <pattern id="ruler" patternUnits="userSpaceOnUse" width="25" height="16">
+          <path d="M0 0V16 M5 0V7 M10 0V7 M15 0V7 M20 0V7" stroke="#ffe7af" stroke-width="1.5"/>
+        </pattern>
+        <g id="foot">
+          <path d="M0 0H33L12 110H-3Z" fill="url(#leg-wood)" stroke="#371d10" stroke-width="2"/>
+          <path d="M-2 98H14L12 111H-4Z" fill="url(#brass)"/>
+          <path d="M-4 111H12" stroke="#29190f" stroke-width="3"/>
+        </g>
+        <g id="dial">
+          <circle cy="3" r="42" fill="#0e0b09" stroke="#95683e" stroke-width="2"/>
+          <circle r="38" fill="none" stroke="#e4c797" stroke-width="5" stroke-dasharray="1.3 5.33"/>
+          <circle r="31" fill="url(#brass)" stroke="#120f0a" stroke-width="2"/>
+          <circle r="26" fill="url(#enamel)" stroke="#694323" stroke-width="2"/>
+          <path d="M-23 -4L24 -6L24 4L-23 6Z" fill="url(#steel)"/>
+          <path d="M13 -2H24" stroke="#ad2d11" stroke-width="4"/>
+        </g>
+        <g id="tv-set">
+          <use href="#foot" transform="translate(128 409) scale(.78 .77)"/>
+          <use href="#foot" transform="translate(492 409) scale(-.78 .77)"/>
+          <use href="#foot" transform="translate(54 422)"/>
+          <use href="#foot" transform="translate(566 422) scale(-1 1)"/>
+          <path d="M28 415H592L565 435H55Z" fill="#30180c"/>
+          <path d="M5 36L42 5H578L615 36V419H5Z" fill="url(#walnut)" stroke="#532b17" stroke-width="3"/>
+          <path d="M7 36L42 6H578L613 36Z" fill="#ffdc98" opacity=".3"/>
+          <rect x="5" y="36" width="610" height="385" rx="6" fill="url(#finish)" stroke="#3c2215" stroke-width="3"/>
+          <path d="M8 416V38H611" stroke="#ffc08a" fill="none" stroke-width="2"/>
+          <rect x="23" y="52" width="574" height="350" rx="8" fill="#1c140f" stroke="#402517" stroke-width="6"/>
+          <rect x="27" y="55" width="448" height="342" rx="16" fill="url(#brass)" stroke="#221812" stroke-width="4"/>
+          <rect x="33" y="61" width="436" height="330" rx="16" fill="#695347"/>
+          <rect x="41" y="65" width="420" height="322" rx="65" fill="#0c0b09" stroke="#38271d" stroke-width="6"/>
+          <rect x="481" y="56" width="111" height="340" fill="url(#enamel)" stroke="url(#brass)" stroke-width="3"/>
+          <use href="#dial" transform="translate(536 111) rotate(-42)"/>
+          <use href="#dial" transform="translate(536 206) rotate(15)"/>
+          <rect x="486" y="258" width="101" height="129" fill="url(#weave)"/>
+          <path d="M484 255H589M484 390H589" stroke="#bc955e" stroke-width="4"/>
+          <circle cx="577" cy="72" r="4.5" fill="#fd622e" stroke="#ffbf77"/>
+          <rect x="181" y="397" width="144" height="18" fill="#291f14" stroke="#ddbb86"/>
+          <text x="253" y="410" fill="#f1d6a0" text-anchor="middle" font-family="Georgia,serif" font-size="12" letter-spacing="2">THRIFTED TEASE</text>
+        </g>
+        <g id="stack">
+          <rect width="70" height="132" fill="#130e0a"/>
+          <path d="M6 5V132M17 1V132M42 4V132M62 6V132" stroke="#d3ad72" stroke-width="6"/>
+          <path d="M27 5V132M53 0V132" stroke="#e5dbc5" stroke-width="7"/>
+          <path d="M35 3V132" stroke="#b73c1d" stroke-width="6"/>
+          <path d="M6 16v30M35 41v61M17 15v71M53 19v54M27 100v16M62 80v28" stroke="#32211a" stroke-width="2" stroke-dasharray="5 2"/>
+        </g>
+        <g id="speaker">
+          <rect width="167" height="223" fill="#302014" stroke="#462312" stroke-width="4"/>
+          <rect x="5" y="5" width="157" height="213" fill="url(#weave)" stroke="#eac595" stroke-width="2"/>
+          <circle cx="83" cy="141" r="66" opacity=".16"/>
+          <circle cx="83" cy="44" r="27" opacity=".13"/>
+          <path d="M10 216V9H159" stroke="#25160d" stroke-width="6" opacity=".66" fill="none"/>
+        </g>
+        <g id="platter">
+          <ellipse cx="345" cy="96" rx="185" ry="51" fill="url(#steel)" stroke="#211913" stroke-width="3"/>
+          <ellipse cx="345" cy="91" rx="185" ry="51" fill="none" stroke="#423629" stroke-width="4" stroke-dasharray="2 4"/>
+          <ellipse cx="345" cy="86" rx="184" ry="51" fill="#2b2420" stroke="#dfd4bd" stroke-width="3"/>
+          <ellipse cx="345" cy="86" rx="154" ry="42" fill="none" stroke="#534b41" stroke-width="2"/>
+          <ellipse cx="345" cy="86" rx="40" ry="11" fill="#110e0d"/>
+          <path d="M345 86v-11" stroke="#e7d6be" stroke-width="5"/>
+        </g>
+        <g id="arm">
+          <ellipse cx="567" cy="55" rx="28" ry="10" fill="#100f0d"/>
+          <path d="M546 55V34H588V55Q569 66 546 55" fill="url(#steel)"/>
+          <ellipse cx="567" cy="35" rx="21" ry="8" fill="#26211c" stroke="#bfb29e" stroke-width="3"/>
+          <path d="M567 56L591 111L575 132" stroke="#21160d" stroke-width="9" fill="none"/>
+          <path d="M561 20L588 100L571 122" stroke="url(#steel)" stroke-width="8" fill="none"/>
+          <path d="M564 21L590 101L572 122" stroke="#f7efd7" stroke-width="2" fill="none"/>
+          <rect x="550" y="10" width="24" height="19" rx="4" fill="url(#steel)" stroke="#28221c" stroke-width="2"/>
+          <path d="M572 111l14 4-17 16-16-4Z" fill="#1a1612" stroke="#a29985" stroke-width="2"/>
+          <path d="M554 128l16 4" stroke="#c55731" stroke-width="4"/>
+        </g>
+        <g id="stereo-set">
+          <use href="#foot" transform="translate(140 433) scale(.8 .8)"/>
+          <use href="#foot" transform="translate(620 433) scale(-.8 .8)"/>
+          <use href="#foot" transform="translate(59 443)"/>
+          <use href="#foot" transform="translate(701 443) scale(-1 1)"/>
+          <path d="M31 438H729L679 459H81Z" fill="#2d170c"/>
+          <path d="M5 178L83 46H677L755 178V442H5Z" fill="url(#walnut)" stroke="#432412" stroke-width="3"/>
+          <path d="M7 178L84 47H676L753 178Z" fill="#ffddba" opacity=".23"/>
+          <path d="M107 164L170 32H605L660 164Z" fill="#29170d"/>
+          <path d="M109 148L170 26H604L657 148V161H109Z" fill="#32271c"/>
+          <path d="M109 148L170 26H604L657 148Z" fill="url(#steel)" stroke="#eaddc3" stroke-width="2"/>
+          <use href="#platter"/>
+          <ellipse cx="143" cy="135" rx="12" ry="5" fill="#292119"/>
+          <ellipse cx="614" cy="133" rx="12" ry="5" fill="#292119"/>
+          <rect x="5" y="178" width="750" height="264" rx="5" fill="url(#finish)" stroke="#4e2717" stroke-width="3"/>
+          <path d="M7 440V180H751" stroke="#ffc38b" fill="none" stroke-width="2"/>
+          <use href="#speaker" x="26" y="198"/>
+          <use href="#speaker" x="567" y="198"/>
+          <rect x="211" y="198" width="338" height="83" fill="url(#steel)" stroke="#331a0f" stroke-width="5"/>
+          <rect x="270" y="211" width="220" height="45" rx="2" fill="#191911" stroke="#6e5a3f" stroke-width="3"/>
+          <rect x="278" y="215" width="204" height="15" fill="url(#ruler)"/>
+          <text x="380" y="247" font-family="monospace" font-size="11" text-anchor="middle" fill="#ffe5ae" word-spacing="8">88 92 96 100 104 108</text>
+          <path d="M397 212V254" stroke="#fe6131" stroke-width="3"/>
+          <use href="#dial" transform="translate(243 238) scale(.48)"/>
+          <use href="#dial" transform="translate(517 238) scale(.48) rotate(-55)"/>
+          <text x="380" y="271" font-family="Georgia,serif" font-size="10" letter-spacing="2" text-anchor="middle" fill="#2e2015">THRIFTED TEASE • FM STEREO</text>
+          <rect x="211" y="294" width="338" height="128" fill="#1d130c" stroke="#36200e" stroke-width="4"/>
+          <use href="#stack" transform="translate(216 303) scale(.9 .88)"/>
+          <use href="#stack" transform="translate(280 299) scale(1 .91)"/>
+          <use href="#stack" transform="translate(350 302) scale(1 .89)"/>
+          <use href="#stack" transform="translate(417 300) scale(.55 .9)"/>
+          <use href="#stack" transform="translate(477 302) skewX(-12) scale(.92 .89)"/>
+        </g>
+        <clipPath id="liquid" clipPathUnits="objectBoundingBox"><path d="M.32 0C.88 0 .72 .22 .82 .31C1.23 .66 .69 .66 .57 .92 Q.5 1.08 .43 .92 C.38 .74 -.29 .68 .18 .36C.47 .16 -.12 .04 .32 0Z"/></clipPath>
+      </defs>
+    </svg>
     <main class="stream-journey">
         <div class="stream-stage" id="room">
           <div class="stream-scene">
+            <div class="stream-floor" aria-hidden="true"></div>
             <div class="stream-room">
-                <picture class="stream-room-picture">
-                    <source media="(orientation: portrait)" srcset="images/optimized/stream/room-clean-portrait.webp" width="854" height="1842">
-                    <img class="stream-room-art" src="images/optimized/stream/room-clean-desktop.webp" width="1672" height="941" alt="Vintage illustrated lounge with a spiral-screen television, stereo, empty turntable and a red door opening onto a sunlit desert">
-                </picture>
-                <div class="stream-preview stream-preview-watch" aria-hidden="true">
+              <div class="portal" aria-hidden="true"><img src="images/door/door.webp" alt=""></div>
+              <div class="traveller" aria-hidden="true"></div>
+              <div class="pendant" aria-hidden="true"></div>
+              <div class="television">
+                <svg class="cabinet" viewBox="0 0 620 540" aria-hidden="true"><use href="#tv-set"/></svg>
+                <div class="glass" aria-hidden="true">
+                  <div class="stream-preview stream-preview-watch">
                     <div class="stream-preview-mount"></div>
-                    <span class="stream-preview-swirl"></span>
+                  </div>
                 </div>
+                <a class="stream-object stream-object-tv" data-stream-view="watch" href="stream.html#watch" aria-label="Watch Live Off the Floor">
+                  <span class="stream-room-label"><img src="images/optimized/stream/watch.svg" alt="Watch"></span>
+                  <span class="stream-sound-hint">Open TV to play with sound</span>
+                </a>
+              </div>
+              <div class="phonograph">
+                <svg class="cabinet" viewBox="0 0 760 560" aria-hidden="true"><use href="#stereo-set"/></svg>
                 <div class="stream-preview stream-preview-listen" aria-hidden="true">
-                    <div class="stream-preview-mount" aria-hidden="true"></div>
-                    <div class="stream-record-flight" aria-hidden="true">
-                        <div class="stream-record-plane"><div class="stream-record-disc"></div></div>
-                    </div>
-                    <span class="stream-preview-status" id="stream-listen-preview-status" role="status" aria-live="polite" aria-atomic="true">Open stereo to listen</span>
+                  <div class="stream-preview-mount" aria-hidden="true"></div>
+                  <div class="stream-record-flight" aria-hidden="true">
+                    <div class="stream-record-plane"><div class="stream-record-disc"></div></div>
+                  </div>
+                  <span class="stream-preview-status" id="stream-listen-preview-status" role="status" aria-live="polite" aria-atomic="true">Open stereo to listen</span>
                 </div>
-                <div class="stream-record-slot" aria-hidden="true"></div>
-                <div class="stream-record-sleeve" aria-hidden="true">
-                    <img class="stream-preview-cover" src="images/optimized/stream/album-sleeve-illustrated.webp" width="384" height="384" alt="">
-                    <span class="stream-record-spine">Two Weeks Notice</span>
-                </div>
-                <div class="stream-record-shelf-lip" aria-hidden="true"></div>
-                <a class="stream-object stream-object-tv stream-room-link" data-stream-view="watch" href="stream.html#watch" aria-label="Watch Live Off the Floor">
-                    <span class="stream-room-label">Watch</span>
-                    <span class="stream-sound-hint">Open TV to play with sound</span>
+                <svg class="tonearm" viewBox="0 0 760 560" aria-hidden="true"><use href="#arm"/></svg>
+                <img class="stream-record-sleeve" src="images/door/album.webp" alt="">
+                <a class="stream-object stream-object-stereo" data-stream-view="listen" href="stream.html#listen" aria-label="Listen to Two Weeks Notice" aria-describedby="stream-listen-preview-status">
+                  <span class="stream-room-label"><img src="images/optimized/stream/listen.svg" alt="Listen"></span>
                 </a>
-                <a class="stream-object stream-object-stereo stream-room-link" data-stream-view="listen" href="stream.html#listen" aria-label="Listen to Two Weeks Notice" aria-describedby="stream-listen-preview-status"><span class="stream-room-label">Listen</span></a>
-                <a class="stream-mirror stream-room-link" href="media.html" aria-label="Media Gallery">
-                    <span class="stream-mirror-art"><img src="images/optimized/stream/entrance-mirror.webp" width="384" height="833" alt="" decoding="async"></span>
-                    <span class="stream-mirror-label stream-room-label">Media Gallery</span>
-                </a>
+              </div>
+              <a class="stream-mirror" href="media.html" aria-label="Media Gallery">
+                <span class="reflection"></span>
+                <span class="stream-room-label"><img src="images/optimized/stream/gallery.svg" alt="Gallery"></span>
+              </a>
             </div>
           </div>
         </div>
@@ -87,7 +228,7 @@
                         <a class="stream-return" href="stream.html#room">Back to room</a>
                     </header>
                     <div class="stream-device stream-device-tv">
-                        <img class="stream-device-art" src="images/optimized/stream/tv-illustrated.webp" alt="" width="1122" height="1402" loading="lazy">
+                        <svg class="stream-device-art" viewBox="0 32 620 402" aria-hidden="true"><use href="#tv-set"/></svg>
                         <div class="stream-video">
                             <a class="stream-video-play" href="https://www.youtube.com/watch?v=VN4_wwz2oHs" aria-label="Play Still Had A Good Time">
                                 <img src="https://i.ytimg.com/vi/VN4_wwz2oHs/hqdefault.jpg" width="480" height="360" alt="">
@@ -121,8 +262,13 @@
                         </header>
                         <div id="album-players">
                             <div class="stream-device stream-device-stereo">
-                                <img class="stream-device-art" src="images/optimized/stream/stereo-tube-amp.webp" alt="" width="1489" height="1056" loading="lazy">
-                                <img class="stream-device-art stream-tube-color" src="images/optimized/stream/stereo-tube-amp.webp" alt="" width="1489" height="1056" loading="lazy">
+                                <svg class="stream-device-art" viewBox="0 0 760 450" aria-hidden="true"><use href="#stereo-set"/>
+                                    <ellipse cx="345" cy="86" rx="181" ry="50" fill="#161514" stroke="#554a3f"/>
+                                    <ellipse cx="345" cy="86" rx="150" ry="41" fill="none" stroke="#3c3632" stroke-width="2"/>
+                                    <ellipse class="record-label" cx="345" cy="86" rx="57" ry="16"/>
+                                    <path d="M345 86V77" stroke="#e7d6be" stroke-width="5"/>
+                                    <use href="#arm" transform="rotate(44 567 35)"/>
+                                </svg>
                                 <div class="player-tabs" role="tablist" aria-label="Listening platform" hidden>
                                     <button id="platform-tab-0" type="button" role="tab" aria-controls="platform-panel-0" aria-selected="true" tabindex="0">Spotify</button>
                                     <button id="platform-tab-1" type="button" role="tab" aria-controls="platform-panel-1" aria-selected="false" tabindex="-1">Apple Music</button>
@@ -152,9 +298,9 @@
                             </div>
                         </div>
                         <div class="stream-platform-links">
-                            <a href="https://open.spotify.com/album/4H9qIaUgfiSg7yycOVRrJH" target="_blank" rel="noopener noreferrer">Open in Spotify &nearr;</a>
-                            <a href="https://music.apple.com/ca/album/two-weeks-notice/1847751617" target="_blank" rel="noopener noreferrer">Open in Apple Music &nearr;</a>
-                            <a href="https://www.youtube.com/watch?v=FJyYazo2MYc&amp;list=OLAK5uy_n5dUcOox-E0gKIWp_2AS5zV0j65J21Rhw" target="_blank" rel="noopener noreferrer">YouTube album playlist &nearr;</a>
+                            <a href="https://open.spotify.com/album/4H9qIaUgfiSg7yycOVRrJH" target="_blank" rel="noopener noreferrer">Open in Spotify</a>
+                            <a href="https://music.apple.com/ca/album/two-weeks-notice/1847751617" target="_blank" rel="noopener noreferrer">Open in Apple Music</a>
+                            <a href="https://www.youtube.com/watch?v=FJyYazo2MYc&amp;list=OLAK5uy_n5dUcOox-E0gKIWp_2AS5zV0j65J21Rhw" target="_blank" rel="noopener noreferrer">YouTube album playlist</a>
                         </div>
                     </div>
                 </div>
