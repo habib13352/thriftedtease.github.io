@@ -1,4 +1,6 @@
 exclude:
+  - plan-for-dev-3.md
+  - README.md
   - thrifted-tease-artwork/
   - stream-redesign-kit
   - door_animation_tests
@@ -17,7 +19,7 @@ exclude:
   - images/rtw_photos
   - images/the_handlebar
   - images/the_pilot
-  # Keep source files locally; publish only assets used by the five live pages.
+  # Keep source files locally and publish only assets used by the live pages.
   - images/door/source
   - images/identity/source
   - images/identity/divider-desktop.webp

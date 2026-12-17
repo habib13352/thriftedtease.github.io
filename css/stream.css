@@ -10,11 +10,12 @@
 .stream-journey { padding-top: 0; }
 .stream-stage { position: relative; height: 100svh; overflow: clip; background: var(--ink); scroll-margin-top: var(--stream-nav-height); }
 .stream-scene {
+    --scene-width: max(104vw, min(135vw, calc(104svh * 1672 / 941)));
     position: absolute;
-    left: 50%;
+    left: min(50%, calc(100vw - var(--scene-width) * .39));
     top: 50%;
     /* Overscan the entire scene to crop the artwork's printed outer border. */
-    width: max(104vw, calc(104svh * 1672 / 941));
+    width: var(--scene-width);
     aspect-ratio: 1672 / 941;
     transform: translate(-50%, -50%);
 }
@@ -24,7 +25,7 @@
     width: 100%;
     height: 100%;
     aspect-ratio: inherit;
-    --room-art: url('../images/optimized/stream/room-clean-desktop.webp');
+    --room-art: url('../images/optimized/stream/room-lounge-desktop.jpg');
     --record-shelf-x: 73.2%;
     --record-shelf-y: 45.4%;
     --record-lift-x: 71%;
@@ -74,6 +75,13 @@
 .stream-object-tv { inset: 38% 57% 26% 14.5%; }
 .stream-object-stereo { inset: 35% 23% 42% 55%; }
 .stream-object-stereo > span { position: absolute; bottom: 21.74%; }
+.stream-object-door { inset: 17.4% 14.5% 30% 78%; }
+.stream-object-door .stream-room-label {
+    position: absolute;
+    bottom: 16%;
+    width: max-content;
+    text-align: center;
+}
 .stream-mirror {
     position: absolute;
     z-index: 5;
@@ -219,9 +227,9 @@
 @media (orientation: portrait) {
     .stream-mirror-label { left: 0; top: calc(100% + .75rem); }
     .stream-mirror { left: max(5%, calc(50% - 50vw + 16px)); top: 25.2%; width: 14.4%; }
-    .stream-scene { width: max(104vw, calc(104svh * 854 / 1842)); aspect-ratio: 854 / 1842; }
+    .stream-scene { left: 50%; width: max(104vw, calc(104svh * 854 / 1842)); aspect-ratio: 854 / 1842; }
     .stream-room {
-        --room-art: url('../images/optimized/stream/room-clean-portrait.webp');
+        --room-art: url('../images/optimized/stream/room-lounge-portrait.jpg');
         --record-shelf-x: 82.7%;
         --record-shelf-y: 54.1%;
         --record-lift-x: 80%;
@@ -238,6 +246,7 @@
     .page-stream .stream-object-tv { inset: 48% 55% 40% 12%; }
     .page-stream .stream-object-stereo { inset: 49% 9% 40% 53%; }
     .page-stream .stream-object-stereo > span { bottom: 0; }
+    .stream-object-door { inset: 30.1% 16.6% 51% 72%; }
     .stream-preview-watch { inset: 49.5% 62.4% 42.9% 18.4%; }
     .stream-preview-swirl { background: var(--room-art) 24.05% 53.57% / 520.83% 1315.79%; }
     .page-stream .stream-interactive[data-view="watch"] .stream-room { transform-origin: 28% 53%; transform: translate(22%, -3%) scale(3.8); }
