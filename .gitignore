@@ -18,3 +18,5 @@ build/
 .env
 .env.local
 .cache/
+
+debug.log
