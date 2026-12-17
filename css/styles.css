@@ -1327,7 +1327,7 @@ section {
     background: linear-gradient(135deg, var(--dark-bg) 0%, var(--surface-dark) 100%);
 }
 
-.contact h2 {
+.contact h1 {
     text-align: left;
     margin-bottom: 2rem;
 }
@@ -1380,7 +1380,7 @@ section {
     top: -55px;
 }
 
-.contact-socials h4 {
+.contact-socials h2 {
     margin-bottom: 1.5rem;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -1475,6 +1475,21 @@ section {
         padding: 2rem;
     }
     .hamburger { display: flex; }
+}
+
+/* Keep all destinations available when the menu script cannot run. */
+@media (max-width: 1000px) and (scripting: none) {
+    .hamburger { display: none; }
+    .nav-container { flex-direction: column; padding: 0 .75rem; gap: .35rem; }
+    .nav-menu {
+        position: static;
+        flex-direction: row;
+        max-height: none;
+        visibility: visible;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding: 0;
+    }
 }
 /* RESPONSIVE: these rules apply at 768 CSS pixels and below, not by device name.
    The base rules still apply for properties not overridden. CSS hides the

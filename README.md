@@ -15,7 +15,7 @@ Official website for the Toronto-based progressive pop band <strong>Thrifted Tea
 </p>
 
 <p align="center">
-<a href="https://habib13352.github.io/thriftedtease.github.io/">Live Website</a> •
+<a href="https://thriftedtease.com/">Live Website</a> •
 <a href="https://open.spotify.com/artist/2Bzx8VvEQmCcalgPMMIpay">Spotify</a> •
 <a href="https://www.instagram.com/thriftedtease/">Instagram</a>
 </p>
@@ -40,7 +40,7 @@ The design system uses tokens in `css/styles.css`, shared treatments in `css/ide
 
 ## Live Site
 
-https://habib13352.github.io/thriftedtease.github.io/
+https://thriftedtease.com/
 
 ---
 
