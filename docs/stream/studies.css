@@ -1,0 +1,180 @@
+*{box-sizing:border-box}
+:root{--ink:#1d1916;--paper:#f7e8c7;--red:#c8371a;--sky:#87b0dc}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,sans-serif;height:100svh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+header,nav{display:flex;align-items:center}
+header{justify-content:space-between;padding:0 4vw;height:clamp(48px,8vh,74px);flex:none;background:#151311}
+header a{font-size:clamp(14px,1.5vw,24px);letter-spacing:.045em;font-weight:bold}
+nav{height:100%;gap:1.7vw}
+button,.shows{font:600 clamp(11px,.9vw,16px) Arial,sans-serif;letter-spacing:.04em}
+button{height:100%;padding:0 .45em;cursor:pointer;background:none;color:#bcb2a3;border:none;border-block:3px solid transparent}
+button[aria-pressed=true]{border-bottom-color:#ee643d;color:#ffedce}
+button:hover,header a:hover{color:white}
+button span{margin-left:.28em}
+main{position:relative;flex:1;isolation:isolate;overflow:hidden;container-type:size}
+.stage{position:absolute;width:min(100cqw,190cqh);aspect-ratio:1.9;left:50%;top:50%;transform:translate(-50%,-50%);container-type:inline-size}
+.stage>*,.sprite,.screen,.sleeve,.noise,.sun,.checker,.portal i,.mirror i,b{position:absolute}
+.stage>*{display:none}
+.stage .device,.stage .mirror{display:block;z-index:3}
+.sprite{background:url(equipment.webp) no-repeat 0 0/200% 200%;inset:0;pointer-events:none}
+.stereo .sprite{background-position:100% 0}
+.device{width:32%;aspect-ratio:1;bottom:10%;transition:transform .25s ease}
+.tv{left:5%}
+.stereo{right:4%;width:34%}
+.screen{inset:20.5% 28.5% 31% 11%;border-radius:22% / 16%;background:center/cover url(../../images/optimized/media/painted-lady/01-card.jpg);box-shadow:inset 0 0 2cqw #130d08;overflow:hidden}
+.screen:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,#13080055 2px 3px),linear-gradient(135deg,#fff4,transparent 44%)}
+.device:before,.man:before,.portal:before{content:'';position:absolute;bottom:6%;height:8%;width:94%;background:#180e0b9e;transform:skewX(-65deg);left:-3%}
+.stereo:before{bottom:10%}
+.sleeve{width:32%;aspect-ratio:1;background:center/cover url(../../images/door/album.webp);transform:rotate(7deg);bottom:8%;right:-1%;box-shadow:-.5cqw .2cqw .5cqw #21160d88}
+b{display:flex;align-items:center;justify-content:center;bottom:-1%;width:40%;height:16%;left:30%;background:#f9eccf url(../../images/identity/paper.webp);transform:rotate(-4deg);color:var(--ink);box-shadow:1px 2px 1px #18100f42;clip-path:polygon(1% 2%,99% 0,98% 12%,100% 48%,98% 79%,100% 96%,0 100%,1% 80%,0 75%,2% 38%,0 25%)}
+b svg{width:73%;height:81%}
+.stereo b{transform:rotate(3deg);bottom:2%;left:24%}
+.mirror{width:9%;left:9%;top:3%;aspect-ratio:.65}
+.mirror i{inset:0;clip-path:url(#liquid);background:#efd19d}
+.mirror i:after{content:'';position:absolute;clip-path:inherit;inset:4%;background:center/cover url(../../images/optimized/media/badass-band-beach/02-card.jpg);filter:grayscale(1) sepia(.35)}
+.mirror b{width:93%;height:25%;left:11%;bottom:-4%;transform:rotate(6deg)}
+.device:hover,.mirror:hover{transform:translateY(-1%) scale(1.03)}
+.stage a:focus-visible{outline:4px solid #37fbf6;outline-offset:3px}
+.device:hover b,.mirror:hover b{background:#ffcf45}
+.noise{inset:0;filter:url(#grain);pointer-events:none;opacity:.32;mix-blend-mode:overlay;z-index:8}
+.a{background:center center/cover url(../../images/door/landscape-desktop.webp)}
+.a .portal{display:block;width:22%;left:39%;bottom:33%;aspect-ratio:800/1190}
+.portal:before{bottom:1%;left:40%;transform:skewX(-71deg);width:70%;height:13%;background:#35140770}
+.portal i{inset:3% 35% 14% 6%;background:center/100% 100% url(../../images/door/tunnel.svg)}
+.portal img{position:relative;width:100%}
+.a .man{display:block;bottom:15%;width:7%;left:46%;aspect-ratio:258/756;background:center/contain url(../../images/door/figure.webp)}
+.man:before{bottom:0;left:54%;width:68%;transform:skewX(-74deg)}
+.a .lamp,.c .lamp{display:block;inset:auto 16% 67% auto;width:15%;aspect-ratio:1;background-position:100% 100%}
+.lamp:before{content:'';background:#241914;width:1.6%;height:100vh;position:absolute;bottom:99%;left:49.8%}
+.a .screen{background-image:url(../../images/optimized/media/cameron-house/01-card.jpg)}
+.a .tv,.a .stereo{bottom:7%}
+.a .mirror{left:16%;top:4%}
+.a .checker,.b .checker{bottom:0;width:100%;height:29%;overflow:hidden;perspective:42cqw}
+.checker:before{content:'';position:absolute;top:0;left:-50%;width:200%;height:500%;background:repeating-conic-gradient(var(--paper) 0 25%,var(--ink) 25% 50%) 50% 0 / 10cqw 10cqw;transform-origin:50% 0;transform:rotateX(70deg)}
+.a .checker{width:83%;left:8.5%;height:26%;bottom:5%;clip-path:polygon(21% 0,79% 0,100% 100%,0 100%);opacity:.94}
+.b{background:#ed4924}
+.b .sun{width:78%;height:160%;top:0;left:11%;border-radius:50%;background:repeating-radial-gradient(ellipse at center,#221e19 0 3.1%,#ffdfa3 3.2% 6.3%);transform:translateY(6%)}
+.b .headline{display:block;top:4%;left:15%;width:70%;color:#ffe7b3;filter:drop-shadow(.26cqw .27cqw 0 #191612) drop-shadow(.25cqw .25cqw 0 #191612);transform:rotate(-3deg)}
+.b .headline svg,.bill svg,.caption svg{display:block;width:100%}
+.b .device{width:38%;bottom:4%}
+.b .tv{left:6%}
+.b .stereo{right:6%;bottom:2%}
+.b .mirror{left:45%;top:45%;width:10%;filter:drop-shadow(.3cqw .35cqw 0 #191612)}
+.b .mirror i{background:#ed4924}
+.b .sprite,.b .screen,.b .sleeve{filter:url(#duo)}
+.b .screen{background-image:url(../../images/optimized/media/cameron-house/02-card.jpg)}
+.b .stereo .sleeve{right:4%;bottom:9%}
+.b .noise{opacity:.62;mix-blend-mode:soft-light}
+.b:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(#20160955 .7px,transparent 1px) 0 0/3px 3px;z-index:6}
+.c{background:#eddfc9 url(../../images/identity/paper.webp)}
+.c:before,.c:after{content:'';position:absolute;inset:0}
+.c:before{background:center 47%/cover url(../../images/optimized/media/recording-bts/01-card.jpg);filter:grayscale(1) contrast(1.25);clip-path:polygon(0 0,100% 0,100% 74%,94% 73%,92% 75%,84% 74%,82% 73%,70% 76%,67% 75%,52% 78%,49% 77%,45% 79%,43% 77%,36% 78%,33% 76%,31% 77%,29% 76%,20% 78%,17% 76%,9% 78%,5% 76%,0 78%)}
+.c:after{pointer-events:none;mix-blend-mode:multiply;background:#f0c797;z-index:5;opacity:.36}
+.c .bill{display:block;top:7%;left:5%;width:50%;padding:1.4% 1.8%;color:#171411;background:#ffd952;transform:rotate(-4deg);box-shadow:.32cqw .3cqw 0 #21130f}
+.c .caption{display:block;background:#201a15;color:#fff3e7;left:16%;top:26%;width:23%;padding:.5% 1.5%;transform:rotate(4deg)}
+.c .tv{left:9%;width:32%;bottom:5%}
+.c .stereo{right:8%;bottom:4%;width:34%}
+.c .lamp{right:4%;bottom:72%;width:14%}
+.c .screen{background-image:url(../../images/optimized/media/painted-lady/05-card.jpg)}
+.c .mirror{left:45%;top:50%;width:10%}
+.c .mirror i{background:#ec4923}
+.c .sprite,.c .mirror{filter:drop-shadow(-.33cqw .22cqw 0 #f8e9cd) drop-shadow(.26cqw -.18cqw 0 #f8e9cd)}
+.c .stereo .sleeve{width:42%;right:-7%;bottom:10%;transform:rotate(10deg)}
+.c .snap{display:block;top:8%;right:21%;width:17%;aspect-ratio:1.3;transform:rotate(8deg);border:.5cqw solid #fff6e4;background:center/cover url(../../images/optimized/media/badass-band-beach/03-card.jpg);box-shadow:0 3px 5px #1a100aaa}
+.snap:before{content:'';position:absolute;top:-9%;width:47%;left:25%;height:17%;background:#efe1b8bb;transform:rotate(-12deg)}
+.c .print2{right:12%;width:12%;top:22%;transform:rotate(-8deg);background-image:url(../../images/optimized/media/the-handlebar/02-card.jpg)}
+.c .device b{background:#ffda49}
+.c .device:hover b{background:#ff7540}
+@media(max-width:850px){.shows{display:none}}
+@media(max-width:620px){nav{gap:3vw}button{min-width:36px;font-size:15px}button span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.shows{font-family:Arial,'DejaVu Sans',sans-serif}
+.device:before{clip-path:polygon(8% 0,95% 0,99% 90%,0 100%)}
+.a .mirror i:after{background-image:url(../../images/door/landscape-desktop.webp);filter:none;background-position:30% center}
+.b .screen{background-image:url(../../images/optimized/media/painted-lady/01-card.jpg);filter:brightness(1.5) url(#duo)}
+.b .sun{top:11%}
+.b .headline{top:5%}
+.b .mirror i:after{background-image:url(../../images/optimized/media/cameron-house/01-card.jpg);filter:url(#duo)}
+.c .print2{right:13.5%;top:20%}
+@container (max-aspect-ratio: 13/10){
+.stage{width:min(100cqw,122cqh);height:min(100cqh,113cqw);aspect-ratio:auto}
+.a .man{bottom:23%;width:8%}
+.a .portal{bottom:41%;width:28%;left:36%}
+.a .mirror{width:13%;top:8%;left:9%}
+.a .lamp,.c .lamp{width:19%;bottom:68%;right:9%}
+.a .tv,.a .stereo{width:41%;bottom:11%}
+.a .tv{left:2%}
+.a .stereo{right:3%}
+.a .checker{bottom:8%;height:23%;width:100%;left:0}
+.b .device{width:43%;bottom:16%}
+.b .tv{left:1%}
+.b .stereo{right:1%;bottom:14%}
+.b .mirror{width:14%;left:43%;top:27%}
+.b .headline{width:88%;left:6%;top:9%}
+.b .sun{width:124%;height:147%;left:-12%;top:12%}
+.c .device{width:43%;bottom:13%}
+.c .tv{left:2%}
+.c .stereo{right:4%}
+.c .mirror{width:14%;left:44%;top:31%}
+.c .bill{width:64%;left:3%}
+.c .caption{left:12%;top:22%;width:37%}
+.c .lamp{right:4%;bottom:78%}
+.c .print1{width:22%;right:14%;top:24%}
+.c .print2{right:4%;top:36%;width:17%}
+}
+@container (max-aspect-ratio: 4/5){
+.stage{width:min(100cqw,68cqh);height:min(100cqh,215cqw)}
+.device b{height:18%;width:49%;left:23%}
+.mirror b{width:120%;height:29%;left:-10%}
+.a .portal{width:42%;left:32%;bottom:60%}
+.a .man{width:14%;left:48%;bottom:49%}
+.a .mirror{width:20%;left:7%;top:8%}
+.a .lamp{width:25%;bottom:82%;right:1%}
+.a .tv,.b .tv,.c .tv{width:59%;left:3%;bottom:29%}
+.a .stereo,.b .stereo,.c .stereo{width:61%;right:5%;bottom:3%}
+.a .tv{left:1%;width:54%;bottom:30%}
+.a .stereo{width:56%;bottom:4%}
+.checker:before{background-size:19cqw 19cqw;transform:rotateX(52deg)}
+.a .checker,.b .checker{bottom:0;height:39%;clip-path:none;perspective:70cqw}
+.a .checker{height:35%;width:150%;left:-25%;clip-path:polygon(23% 0,77% 0,100% 95%,0 95%)}
+.b .tv{bottom:39%;width:63%}
+.b .stereo{bottom:5%;width:67%}
+.b .mirror{left:71%;top:24%;width:21%}
+.b .headline{left:4%;top:6%;width:92%;filter:drop-shadow(.5cqw .6cqw 0 #191612) drop-shadow(.5cqw .6cqw 0 #191612)}
+.b .sun{height:104%;width:170%;left:-35%;top:10%}
+.c .tv{width:59%;bottom:31%}
+.c .lamp{width:23%;bottom:84%;right:1%}
+.c .bill{width:72%;top:5%}
+.c .caption{width:46%;top:16%}
+.c .print1{width:36%;right:14%;top:22%;border-width:1cqw}
+.c .print2{width:25%;right:5%;top:33%;border-width:1cqw}
+.c .mirror{left:8%;top:71%;width:19%}
+.c:before{background-position:37% 48%}
+}
+.b .mirror i:after{background-image:url(../../images/door/landscape-desktop.webp);background-position:35% center}
+.c .screen{filter:brightness(1.25)}
+.c .mirror b{background:#ffc932}
+.c .mirror i:after{background-position:40% center}
+@container (max-aspect-ratio:13/10){
+.b .checker{height:32%;perspective:74cqw}
+.checker:before{transform:rotateX(54deg)}
+}
+@container (max-aspect-ratio:4/5){
+.a .portal{bottom:58%}
+.a .man{left:55%;bottom:46%}
+.b .checker{height:39%}
+.b .tv{bottom:39%}
+}
+@container (min-aspect-ratio: 3/5) and (max-aspect-ratio: 4/5){
+.b .stereo{width:59%;bottom:4%}
+.b .tv{width:54%;bottom:40%}
+.a .portal{width:36%;bottom:60%}
+.a .man{width:12%;bottom:49%}
+.c .tv{bottom:34%;width:54%}
+.c .stereo{width:55%}
+.c .caption{top:18%}
+.c .print1{top:23%;right:12%}
+}
+@media (max-aspect-ratio: 3/4){
+.a{background-size:auto 146%;background-position:43% 100%}
+}

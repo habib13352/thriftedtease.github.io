@@ -74,33 +74,6 @@
 .stream-object-tv { inset: 38% 57% 26% 14.5%; }
 .stream-object-stereo { inset: 35% 23% 42% 55%; }
 .stream-object-stereo > span { position: absolute; bottom: 21.74%; }
-.stream-shoes {
-    position: absolute;
-    z-index: 5;
-    right: max(6%, calc(50% - 50vw + 20px));
-    top: 72%;
-    width: 8.5%;
-    min-width: 52px;
-    min-height: 44px;
-    text-decoration: none;
-}
-.stream-shoes img { display: block; width: 100%; height: auto; transform-origin: center bottom; transition: filter 200ms ease; }
-.stream-shoes-label {
-    position: absolute;
-    right: 0;
-    top: calc(100% + .5rem);
-    translate: 0 0;
-    width: max-content;
-}
-.stream-shoes:hover img, .stream-shoes:focus-visible img {
-    animation: stream-shoes-ready 260ms ease-out both;
-    filter: drop-shadow(0 0 3px #e5d9c24d);
-}
-@keyframes stream-shoes-ready {
-    0% { transform: none; }
-    55% { transform: translateY(-2px) rotate(-2deg); }
-    100% { transform: translateY(-1px) rotate(-1deg); }
-}
 .stream-mirror {
     position: absolute;
     z-index: 5;
@@ -131,7 +104,6 @@
     35% { opacity: 1; }
     100% { opacity: 0; background-position: 0% 50%; }
 }
-.stream-interactive[data-view] .stream-shoes,
 .stream-interactive[data-view] .stream-mirror { visibility: hidden; }
 @media (orientation: landscape) and (max-aspect-ratio: 3/2) {
     .stream-mirror { width: 4.2%; top: 18%; }
@@ -245,10 +217,8 @@
 
 /* The tall composition also keeps tablet portrait crops inside the equipment area. */
 @media (orientation: portrait) {
-    .stream-shoes-label { right: auto; left: 0; top: calc(100% + .15rem); }
     .stream-mirror-label { left: 0; top: calc(100% + .75rem); }
     .stream-mirror { left: max(5%, calc(50% - 50vw + 16px)); top: 25.2%; width: 14.4%; }
-    .stream-shoes { left: 22%; top: 62.6%; width: 15%; }
     .stream-scene { width: max(104vw, calc(104svh * 854 / 1842)); aspect-ratio: 854 / 1842; }
     .stream-room {
         --room-art: url('../images/optimized/stream/room-clean-portrait.webp');
@@ -642,8 +612,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .stream-shoes img, .stream-mirror img { transition: none; }
-    .stream-shoes:hover img, .stream-shoes:focus-visible img { animation: none; transform: none; }
+    .stream-mirror img { transition: none; }
     .stream-mirror:hover .stream-mirror-art::after,
     .stream-mirror:focus-visible .stream-mirror-art::after { animation: none; background: #e5d9c21f; opacity: 1; }
     .stream-record-disc { animation: none; }
